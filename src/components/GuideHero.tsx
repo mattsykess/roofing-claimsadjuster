@@ -17,7 +17,7 @@ export function GuideHero() {
           <h2 id="guide-title">{guide.title}</h2>
           <p className="text-lg">{guide.copy}</p>
           <p className="mt-5 mb-3">{guide.contractor}</p>
-          <BrandButton href="#contact">Free contractor audit</BrandButton>
+          <BrandButton href="#contact">Get my free claim audit</BrandButton>
         </div>
         <a
           href={full}

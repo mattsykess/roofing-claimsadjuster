@@ -36,6 +36,15 @@ body {
   background-attachment: fixed;
   line-height: 1.65;
 }
+:where(
+  main .panel:not(.featured, .form),
+  main section:not(.hero, .guide-hero) > p,
+  main section > .wrap > p,
+  main ul,
+  footer > .wrap p
+) {
+  font-weight: 700;
+}
 .wrap {
   width: min(100% - 28px, 1540px);
   margin: auto;

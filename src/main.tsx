@@ -1,7 +1,6 @@
 ﻿import { createRoot } from "react-dom/client";
 import { useState, useId } from "react";
 import {
-  CirclePlay,
   Clock3,
   Phone,
   CheckCircle2,
@@ -151,7 +150,9 @@ function App() {
             height="2203"
             alt="Infinite Claims Adjusters"
           />
-          <Action href="#contact" />
+          <Action href={site.tel} icon={Phone}>
+            {site.phone}
+          </Action>
         </div>
       </header>
       <main id="main">
@@ -165,10 +166,7 @@ function App() {
               <h1>{hero.title}</h1>
               <p className="max-w-xl text-lg md:text-xl">{hero.copy}</p>
               <div className="flex flex-wrap gap-x-5 mt-5">
-                <Action href="#contact" />
-                <Action href="#how-it-works" icon={CirclePlay}>
-                  How it works
-                </Action>
+                <Action href="#contact">Get my free claim audit</Action>
               </div>
               <p className="flex items-center gap-2 mt-4 font-bold">
                 <ShieldCheck /> $0 upfront · No recovery, no fee

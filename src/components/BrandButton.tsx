@@ -1,7 +1,7 @@
 ﻿import { FileSearch, type LucideIcon } from "lucide-react";
 export function BrandButton({
   href,
-  children = "Free claim audit",
+  children = "Get my free claim audit",
   icon: Icon = FileSearch,
   small = false,
   disabled = false,
