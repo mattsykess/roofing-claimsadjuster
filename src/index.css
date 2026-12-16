@@ -47,6 +47,17 @@ footer {
     linear-gradient(var(--footer-tint), var(--footer-tint)),
     url(/blueprint.jpg) center / cover fixed;
 }
+.footer-bottom {
+  background: #195ee1;
+  color: white;
+  font-size: 13px;
+  line-height: 1.5;
+}
+footer .footer-bottom a {
+  color: inherit;
+  flex-shrink: 0;
+  text-underline-offset: 3px;
+}
 header {
   background: rgba(235, 247, 252, 0.58);
   border-bottom: 1px solid rgba(255, 255, 255, 0.78);

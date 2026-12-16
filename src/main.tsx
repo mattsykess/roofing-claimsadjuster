@@ -120,14 +120,16 @@ function Footer() {
           <p>{site.address}</p>
         </div>
       </div>
-      <p className="wrap text-sm pb-6">
-        {disclaimer}{" "}
-        {site.privacy ? (
-          <a href={site.privacy}>Privacy policy</a>
-        ) : (
-          "Privacy policy pending approval."
-        )}
-      </p>
+      <div className="footer-bottom">
+        <div className="wrap flex flex-col items-center justify-between gap-2 py-2 lg:flex-row lg:gap-8 lg:text-left">
+          <p>{disclaimer}</p>
+          {site.privacy ? (
+            <a href={site.privacy}>Privacy policy</a>
+          ) : (
+            <span className="shrink-0">Privacy policy pending approval.</span>
+          )}
+        </div>
+      </div>
       <a className="mobile" href={site.tel}>
         <Phone /> Call {site.phone}
       </a>
