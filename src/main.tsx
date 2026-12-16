@@ -32,10 +32,10 @@ function Logo() {
     <a href={site.home}>
       <img
         className="logo"
-        src="/logo.png"
-        alt="Infinite Restorations"
-        width="668"
-        height="373"
+        src="/claims-logo.png"
+        alt="Infinite Claims Adjusters"
+        width="3840"
+        height="2203"
       />
     </a>
   );
@@ -108,7 +108,7 @@ function Card({
 }
 function Footer() {
   return (
-    <footer className="bg-white text-center">
+    <footer className="text-center">
       <div className="wrap py-8 grid justify-items-center gap-4 md:grid-cols-3 items-center">
         <Logo />
         <div>

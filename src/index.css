@@ -40,6 +40,13 @@ body {
   width: min(100% - 28px, 1540px);
   margin: auto;
 }
+footer {
+  /* Keep the blueprint visible without the page's additional blue tint. */
+  --footer-tint: rgba(244, 250, 255, 0.65);
+  background:
+    linear-gradient(var(--footer-tint), var(--footer-tint)),
+    url(/blueprint.jpg) center / cover fixed;
+}
 header {
   background: rgba(235, 247, 252, 0.58);
   border-bottom: 1px solid rgba(255, 255, 255, 0.78);
