@@ -1,15 +1,13 @@
 ﻿import { createRoot } from "react-dom/client";
 import { useState, useId } from "react";
 import {
-  ArrowLeft,
   CirclePlay,
+  Clock3,
   Phone,
   CheckCircle2,
   Plus,
   Minus,
   MapPin,
-  Camera,
-  Star,
   ShieldCheck,
 } from "lucide-react";
 import { BrandButton as Action } from "./components/BrandButton";
@@ -130,18 +128,6 @@ function Footer() {
           "Privacy policy pending approval."
         )}
       </p>
-      <div className="bg-footer flex justify-center gap-4 py-4">
-        {[null, Camera, MapPin, Star].map((Icon, i) => (
-          <a
-            className="social"
-            key={i}
-            aria-label={["Facebook", "Instagram", "Google Maps", "Yelp"][i]}
-            href={site.socials[i]}
-          >
-            {Icon ? <Icon /> : "f"}
-          </a>
-        ))}
-      </div>
       <a className="mobile" href={site.tel}>
         <Phone /> Call {site.phone}
       </a>
@@ -156,10 +142,13 @@ function App() {
       </a>
       <header>
         <div className="wrap">
-          <Action href={site.home} icon={ArrowLeft} small>
-            Back to website
-          </Action>
-          <Logo />
+          <img
+            className="logo"
+            src="/claims-logo.png"
+            width="3840"
+            height="2203"
+            alt="Infinite Claims Adjusters"
+          />
           <Action href="#contact" />
         </div>
       </header>
@@ -268,6 +257,25 @@ function App() {
                 title="Start with one roofing estimate"
               />
               <Points items={benefits} />
+              <aside className="audit-help" aria-labelledby="audit-help-title">
+                <h3 id="audit-help-title">Have questions?</h3>
+                <a href={site.tel}>
+                  <Phone aria-hidden />
+                  {site.phone}
+                </a>
+                <p>
+                  <Clock3 aria-hidden />
+                  {site.hours}
+                </p>
+                <p>
+                  <MapPin aria-hidden />
+                  {site.address}
+                </p>
+                <p className="border-t border-white/35 pt-5 mt-2 font-bold">
+                  <ShieldCheck aria-hidden />
+                  $0 upfront ? No recovery, no fee
+                </p>
+              </aside>
             </div>
             <ClaimAuditForm />
           </div>

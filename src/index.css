@@ -1,4 +1,4 @@
-﻿@import "tailwindcss" source("./");
+@import "tailwindcss" source("./");
 @font-face {
   font-family: "Open Sans";
   src: url(/9.woff2);
@@ -31,7 +31,7 @@
 }
 body {
   @apply font-sans text-ink bg-page;
-  background-image: linear-gradient(#b7daf877, #b7daf877), url(/bg.webp);
+  background-image: linear-gradient(#b7daf877, #b7daf877), url(/blueprint.jpg);
   background-size: cover;
   background-attachment: fixed;
   line-height: 1.65;
@@ -41,10 +41,13 @@ body {
   margin: auto;
 }
 header {
-  background: #ebf7fcac;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 5px 18px #0a47751a;
-  border-bottom: 1px solid white;
+  background: rgba(235, 247, 252, 0.58);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 1px 0 rgba(7, 92, 167, 0.14),
+    0 5px 18px rgba(10, 71, 117, 0.08);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
   position: relative;
   z-index: 1;
 }
@@ -52,10 +55,11 @@ header .wrap {
   display: grid;
   justify-items: center;
   align-items: center;
-  padding-bottom: 6px;
+  padding-top: 4px;
 }
-header .back {
-  order: 2;
+header .logo {
+  width: 186px;
+  margin-bottom: -18px;
 }
 header .action:last-child,
 .mobile {
@@ -113,6 +117,57 @@ h3 {
 }
 .split > * {
   min-width: 0;
+}
+#contact {
+  padding-block: clamp(24px, 3vw, 40px);
+}
+#contact .split {
+  gap: 24px;
+}
+#contact .split > :first-child h2 {
+  margin-block: 6px 12px;
+}
+#contact .audit-help {
+  @apply grid gap-3 rounded-[10px] text-white shadow-brand;
+  background:
+    linear-gradient(115deg, #105797fc, #105797dc),
+    url(/blueprint.jpg) center / cover;
+  padding: clamp(20px, 2.5vw, 34px);
+  margin-top: 28px;
+}
+#contact .audit-help h3 {
+  color: inherit;
+  font-size: clamp(24px, 2vw, 30px);
+}
+#contact .audit-help :is(a, p) {
+  @apply flex items-center gap-3;
+}
+#contact .audit-help a {
+  @apply min-h-12 w-fit text-xl font-bold text-white underline-offset-4;
+}
+.audit-help svg {
+  flex-shrink: 0;
+}
+#contact li {
+  margin-top: 10px;
+  gap: 8px;
+}
+@media (min-width: 981px) {
+  #contact .split {
+    max-width: 1220px;
+    align-items: start;
+    gap: 36px;
+  }
+  #contact .split > :first-child {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+  }
+  #contact .audit-help {
+    flex: 1;
+    align-content: space-evenly;
+  }
 }
 .grid4 {
   @apply grid gap-3 min-[500px]:grid-cols-2 min-[981px]:grid-cols-4 md:gap-5;
@@ -182,7 +237,7 @@ small,
 button {
   cursor: pointer;
 }
-a:not(.action, .mobile, .social) {
+a:not(.action, .mobile) {
   color: #075ca7;
   text-decoration: underline;
 }
@@ -246,9 +301,6 @@ a:not(.action, .mobile, .social) {
   font-size: 13px;
   margin: 8px 0;
 }
-.social {
-  @apply grid place-items-center size-12 rounded-full bg-white text-dark text-2xl font-bold;
-}
 @media (min-width: 601px) {
   .action:not(.back) {
     --size: 70px;
@@ -294,12 +346,16 @@ a:not(.action, .mobile, .social) {
 @media (min-width: 851px) {
   header .wrap {
     grid-template-columns: 1fr auto 1fr;
-    height: 126px;
+    height: 100px;
     padding: 0;
   }
-  header .back {
-    order: 0;
-    justify-self: start;
+  header .logo {
+    width: 218px;
+    height: 122px;
+    margin-bottom: -22px;
+  }
+  header .wrap > .logo {
+    grid-column: 2;
   }
   header .action:last-child {
     display: inline-flex;
@@ -334,7 +390,5 @@ a:not(.action, .mobile, .social) {
 }
 
 .guide-hero {
-  background:
-    linear-gradient(115deg, #042d55fc, #075ca7ed 62%, #075ca7cc),
-    url(/bg.webp) center / cover;
+  background: #105797;
 }
