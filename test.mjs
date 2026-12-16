@@ -1,0 +1,197 @@
+﻿import { createServer } from "vite";
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch();
+try {
+  for (const configured of [false, true]) {
+    const server = await createServer({
+      define: {
+        "import.meta.env.VITE_TURNSTILE_SITE_KEY": JSON.stringify(
+          configured ? "mock-key" : "",
+        ),
+        "import.meta.env.VITE_FORMSPREE_ENDPOINT": JSON.stringify(
+          configured ? "https://formspree.io/f/mock" : "",
+        ),
+        "import.meta.env.VITE_BOOKING_URL": JSON.stringify(
+          configured ? "https://example.org" : "",
+        ),
+      },
+    });
+    await server.listen();
+    try {
+      const p = await browser.newPage({ reducedMotion: "reduce" });
+      const errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      p.on("console", (m) => {
+        if (m.type() === "error" && !/503|429/.test(m.text()))
+          errors.push(m.text());
+      });
+      let status = 503;
+      const sources = [];
+      const tokens = [];
+      await p.route("https://challenges.cloudflare.com/**", (route) =>
+        route.fulfill({
+          contentType: "application/javascript",
+          body: `window.turnstile={render(el,options){window.verify=options;return 'mock'},remove(){delete window.verify}}`,
+        }),
+      );
+      if (configured) await p.clock.install();
+      await p.route("https://formspree.io/**", (r) => {
+        tokens.push(r.request().postDataJSON()["cf-turnstile-response"]);
+        sources.push(r.request().postDataJSON().source);
+        return r.fulfill({ status, json: {} });
+      });
+      await p.goto(server.resolvedUrls.local[0]);
+      await p.waitForSelector("h1");
+      assert.equal(await p.locator("form").count(), 1);
+      assert.equal(await p.locator("#contact form").count(), 1);
+      assert.equal(await p.locator('.hero a[href="#contact"]').count(), 1);
+      await p.evaluate(() => document.fonts.ready);
+      if (!configured) {
+        for (const width of [
+          320, 375, 390, 768, 850, 980, 1024, 1280, 1440, 1920,
+        ]) {
+          await p.setViewportSize({ width, height: 900 });
+          assert(
+            await p.evaluate(
+              () =>
+                document.documentElement.scrollWidth <= innerWidth &&
+                [
+                  ...document.querySelectorAll(
+                    ".action,input:not([hidden]),.logo",
+                  ),
+                ].every((el) => {
+                  const r = el.getBoundingClientRect();
+                  return r.left >= 0 && r.right <= innerWidth + 1;
+                }),
+            ),
+            String(width),
+          );
+          assert.equal(await p.locator(".mobile").isVisible(), width <= 800);
+          console.log(width);
+          if (width === 1440)
+            await p.screenshot({ path: "reference/desktop.png" });
+        }
+        assert(
+          await p.evaluate(() =>
+            [...document.links].every(
+              (a) => !a.hash || document.querySelector(a.hash),
+            ),
+          ),
+        );
+        assert.equal(
+          await p.locator(".mobile").getAttribute("href"),
+          "tel:+18478078668",
+        );
+        const q = p.locator("h3 button");
+        await q.first().press("Enter");
+        await q.nth(1).press("Space");
+        assert.equal(await q.first().getAttribute("aria-expanded"), "false");
+        assert.equal(await q.nth(1).getAttribute("aria-expanded"), "true");
+      }
+      for (const container of await p.locator(".form").all()) {
+        const form = container.locator("form");
+        const send = form.locator("button[type=submit]");
+        if (configured) {
+          await p.waitForFunction(() => !!window.verify);
+          assert(await send.isDisabled());
+          await p.evaluate(() => window.verify.callback("expired"));
+          await p.evaluate(() => window.verify["expired-callback"]());
+          assert(await send.isDisabled());
+          await p.evaluate(() => window.verify.callback("first"));
+        }
+        const name = form.locator("[name=name]");
+        for (const [key, limit] of Object.entries({
+          name: 100,
+          email: 254,
+          phone: 20,
+          details: 2000,
+        })) {
+          const input = form.locator('[name="' + key + '"]');
+          await input.fill("2".repeat(limit + 1));
+          assert.equal((await input.inputValue()).length, limit);
+          await input.fill("");
+        }
+        await name.fill("123");
+        await name.blur();
+        assert.equal(await name.getAttribute("aria-invalid"), "true");
+        await name.fill("María O’Neill");
+        assert.equal(await name.getAttribute("aria-invalid"), "false");
+        await name.fill("   ");
+        await send.click();
+        assert.equal(await form.locator("[aria-invalid=true]").count(), 3);
+        assert(await name.evaluate((el) => el === document.activeElement));
+        await form.locator("[name=name]").fill(" Test ");
+        await form.locator("[name=email]").fill("test@example..org");
+        const phone = form.locator("[name=phone]");
+        await phone.pressSequentially("abc(312)+ 555-01@23!");
+        assert.equal(await phone.inputValue(), "(312) 555-0123");
+        await phone.fill("");
+        await p
+          .context()
+          .grantPermissions(["clipboard-read", "clipboard-write"]);
+        await p.evaluate(() =>
+          navigator.clipboard.writeText("+1 (312) 555-0123 123456"),
+        );
+        await phone.press("ControlOrMeta+v");
+        assert.equal(await phone.inputValue(), "");
+        await p.evaluate(() =>
+          navigator.clipboard.writeText("Call: +1 (312) 555-0123!"),
+        );
+        await phone.press("ControlOrMeta+v");
+        assert.equal(await phone.inputValue(), "+1 (312) 555-0123");
+        await phone.fill("312-123-4567");
+        await send.click();
+        assert.equal(await form.locator("[aria-invalid=true]").count(), 2);
+        assert(
+          await form
+            .locator("[name=phone]")
+            .evaluate((el) => el === document.activeElement),
+        );
+        await form.locator("[name=email]").fill("test@example.org");
+        await form.locator("[name=phone]").fill("+1 (312) 555-0123");
+        assert.equal(await form.locator("[aria-invalid=true]").count(), 0);
+        status = 503;
+        await send.click();
+        const result = form.locator("..").locator("[role=status]");
+        await result
+          .filter({ hasText: configured ? "try again" : "unavailable" })
+          .waitFor({ timeout: 3500 });
+        assert.equal(await form.locator("[name=name]").inputValue(), " Test ");
+        if (configured) {
+          assert(await send.isDisabled());
+          await p.evaluate(() => window.verify.callback("second"));
+          status = 429;
+          await send.click();
+          await result
+            .filter({ hasText: "Too many requests" })
+            .waitFor({ timeout: 3000 });
+          assert.equal(await name.inputValue(), " Test ");
+          await p.evaluate(() => window.verify.callback("third"));
+          assert(await send.isDisabled());
+          await p.clock.fastForward(61000);
+          status = 200;
+          await send.click();
+          await container
+            .getByText("Schedule a call")
+            .waitFor({ timeout: 3000 });
+        }
+      }
+      if (configured) {
+        await p.reload();
+        await p.waitForFunction(() => !!window.verify);
+        await p.evaluate(() => window.verify.callback("new"));
+        assert(await p.locator("button[type=submit]").isDisabled());
+        await p.getByText(/Please wait/).waitFor({ timeout: 2000 });
+      }
+      assert.deepEqual(tokens, configured ? ["first", "second", "third"] : []);
+      assert.deepEqual(sources, configured ? ["main", "main", "main"] : []);
+      assert.deepEqual(errors, []);
+      await p.close();
+    } finally {
+      await server.close();
+    }
+  }
+} finally {
+  await browser.close();
+}

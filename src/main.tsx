@@ -1,0 +1,297 @@
+﻿import { createRoot } from "react-dom/client";
+import { useState, useId } from "react";
+import {
+  ArrowLeft,
+  CirclePlay,
+  Phone,
+  CheckCircle2,
+  Plus,
+  Minus,
+  MapPin,
+  Camera,
+  Star,
+  ShieldCheck,
+} from "lucide-react";
+import { BrandButton as Action } from "./components/BrandButton";
+import { ClaimAuditForm } from "./components/ClaimAuditForm";
+import { site } from "./config/site";
+import {
+  hero,
+  assurances,
+  problem,
+  steps,
+  breakdown,
+  credibility,
+  benefits,
+  faq,
+  disclaimer,
+} from "./data/content";
+import { GuideHero } from "./components/GuideHero";
+import "./index.css";
+
+function Logo() {
+  return (
+    <a href={site.home}>
+      <img
+        className="logo"
+        src="/logo.png"
+        alt="Infinite Restorations"
+        width="668"
+        height="373"
+      />
+    </a>
+  );
+}
+function Heading({
+  tag,
+  title,
+  center = false,
+}: {
+  tag: string;
+  title: string;
+  center?: boolean;
+}) {
+  return (
+    <div className={center ? "text-center" : ""}>
+      <p className="tag">{tag}</p>
+      <h2>{title}</h2>
+    </div>
+  );
+}
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 mt-5">
+          <CheckCircle2 className="text-brand shrink-0" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+function Accordion() {
+  const id = useId();
+  const [open, setOpen] = useState(-1);
+  return faq.map(([question, answer], i) => (
+    <div className="panel mt-3" key={question}>
+      <h3>
+        <button
+          className="flex w-full items-center justify-between text-left gap-2 p-5"
+          aria-expanded={i === open}
+          aria-controls={id + i}
+          onClick={() => setOpen(open === i ? -1 : i)}
+        >
+          {question}
+          {open === i ? <Minus /> : <Plus />}
+        </button>
+      </h3>
+      <p className="px-5 pb-5" id={id + i} hidden={i !== open}>
+        {answer}
+      </p>
+    </div>
+  ));
+}
+function Card({
+  title,
+  text,
+  featured = false,
+}: {
+  title: string;
+  text: string;
+  featured?: boolean;
+}) {
+  return (
+    <div className={"panel p-5 text-center " + (featured ? "featured" : "")}>
+      <strong>{title}</strong>
+      {text}
+    </div>
+  );
+}
+function Footer() {
+  return (
+    <footer className="bg-white text-center">
+      <div className="wrap py-8 grid justify-items-center gap-4 md:grid-cols-3 items-center">
+        <Logo />
+        <div>
+          <b>Office hours</b>
+          <p>{site.hours}</p>
+        </div>
+        <div>
+          <a href={site.tel}>{site.phone}</a>
+          <p>{site.address}</p>
+        </div>
+      </div>
+      <p className="wrap text-sm pb-6">
+        {disclaimer}{" "}
+        {site.privacy ? (
+          <a href={site.privacy}>Privacy policy</a>
+        ) : (
+          "Privacy policy pending approval."
+        )}
+      </p>
+      <div className="bg-footer flex justify-center gap-4 py-4">
+        {[null, Camera, MapPin, Star].map((Icon, i) => (
+          <a
+            className="social"
+            key={i}
+            aria-label={["Facebook", "Instagram", "Google Maps", "Yelp"][i]}
+            href={site.socials[i]}
+          >
+            {Icon ? <Icon /> : "f"}
+          </a>
+        ))}
+      </div>
+      <a className="mobile" href={site.tel}>
+        <Phone /> Call {site.phone}
+      </a>
+    </footer>
+  );
+}
+function App() {
+  return (
+    <>
+      <a className="sr-only focus:not-sr-only" href="#main">
+        Skip to content
+      </a>
+      <header>
+        <div className="wrap">
+          <Action href={site.home} icon={ArrowLeft} small>
+            Back to website
+          </Action>
+          <Logo />
+          <Action href="#contact" />
+        </div>
+      </header>
+      <main id="main">
+        <section className="hero">
+          <div className="wrap">
+            <div className="max-w-3xl">
+              <p className="tag flex items-center gap-2">
+                <MapPin size={20} className="shrink-0" />
+                {hero.audience}
+              </p>
+              <h1>{hero.title}</h1>
+              <p className="max-w-xl text-lg md:text-xl">{hero.copy}</p>
+              <div className="flex flex-wrap gap-x-5 mt-5">
+                <Action href="#contact" />
+                <Action href="#how-it-works" icon={CirclePlay}>
+                  How it works
+                </Action>
+              </div>
+              <p className="flex items-center gap-2 mt-4 font-bold">
+                <ShieldCheck /> $0 upfront · No recovery, no fee
+              </p>
+            </div>
+          </div>
+        </section>
+        <div className="wrap grid4 py-7">
+          {assurances.map(([title, text]) => (
+            <Card key={title} title={title} text={text} />
+          ))}
+        </div>
+        <section className="wrap panel pad">
+          <Heading
+            tag="Incomplete estimates"
+            title="Missing line items can shrink your margin"
+          />
+          <p>{problem}</p>
+        </section>
+        <section className="wrap blockspace" id="how-it-works">
+          <Heading
+            center
+            tag="How it works"
+            title="From estimate to carrier review"
+          />
+          <div className="grid md:grid-cols-3 gap-5 mt-8">
+            {steps.map(([title, text], i) => (
+              <article
+                key={title}
+                className={"panel p-7 " + (!i ? "featured" : "")}
+              >
+                <p className="tag">Step 0{i + 1}</p>
+                <h3 className="my-3">{title}</h3>
+                {text}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="bg-mist blockspace text-center">
+          <div className="wrap">
+            <Heading
+              tag="Illustrative example"
+              title="How a recovery-based fee works"
+            />
+            <p className="max-w-3xl mx-auto mb-8">
+              In this example, the service fee is 10% of additional funds
+              recovered. You retain 90% of the increase. With no additional
+              recovery, the fee is $0. Confirm terms before starting. Results
+              are not guaranteed.
+            </p>
+            <div className="grid4">
+              {breakdown.map(([text, value], i) => (
+                <Card
+                  key={text}
+                  text={String(text)}
+                  title={"$" + value.toLocaleString("en-US")}
+                  featured={i === 3}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="wrap split blockspace">
+          <img
+            loading="lazy"
+            className="rounded-xl w-full max-h-96 object-cover"
+            src="/1-1600.webp"
+            srcSet="/1-640.webp 640w, /1-1600.webp 736w"
+            sizes="(max-width:980px) 95vw, 50vw"
+            width="736"
+            height="553"
+            alt="Contractor inspecting shingles from a ladder"
+          />
+          <div>
+            <Heading
+              tag="For roofing crews"
+              title="A review grounded in the work on site"
+            />
+            <Points items={credibility} />
+          </div>
+        </section>
+        <GuideHero />
+        <section id="contact" className="bg-mist blockspace">
+          <div className="wrap split">
+            <div>
+              <Heading
+                tag="Free claim audit"
+                title="Start with one roofing estimate"
+              />
+              <Points items={benefits} />
+            </div>
+            <ClaimAuditForm />
+          </div>
+        </section>
+        <section className="wrap blockspace">
+          <Heading
+            center
+            tag="Frequently asked questions"
+            title="Questions roofing contractors ask"
+          />
+          <div className="max-w-4xl mx-auto">
+            <Accordion />
+          </div>
+        </section>
+        <section className="text-center blockspace wrap">
+          <h2>What did your last estimate miss?</h2>
+          <p className="mb-4">
+            Bring a previous or current claim for a free review.
+          </p>
+          <Action href="#contact" />
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
