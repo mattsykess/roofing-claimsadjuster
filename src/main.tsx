@@ -1,9 +1,11 @@
+import { LogoMarquee } from "./components/LogoMarquee";
 import { Projects } from "./components/Projects";
 import { Testimonials } from "./components/Testimonials";
 import { mount, Hero, Process } from "./sections";
 mount(
   <>
     <Hero page="home" />
+    <LogoMarquee />
     <section className="wrap panel pad text-center">
       <h2>Who we help</h2>
       <div className="grid md:grid-cols-2 gap-6 mt-7">

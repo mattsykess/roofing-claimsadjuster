@@ -309,6 +309,37 @@ try {
             ["/", "/contractors/", "/contact/"].includes(path) ? 1 : 0,
             path,
           );
+          assert.equal(
+            await p.locator(".brand-strip").count(),
+            path === "/" ? 1 : 0,
+          );
+          if (path === "/") {
+            const track = p.locator(".brand-track");
+            assert.equal(
+              await track.evaluate((el) => getComputedStyle(el).animationName),
+              "none",
+            );
+            await p.emulateMedia({ reducedMotion: "no-preference" });
+            const button = p.locator(".brand-strip button");
+            await button.click();
+            assert.equal(
+              await track.evaluate(
+                (el) => getComputedStyle(el).animationPlayState,
+              ),
+              "paused",
+            );
+            await button.click();
+            assert.equal(
+              await track.evaluate((el) => getComputedStyle(el).animationName),
+              "brand-loop",
+            );
+            await track.evaluate((el) =>
+              Promise.all(
+                [...el.querySelectorAll("img")].map((img) => img.decode()),
+              ),
+            );
+            await p.emulateMedia({ reducedMotion: "reduce" });
+          }
           titles.add(await p.title());
           await p.evaluate(() => document.fonts.ready);
           for (const width of [320, 1241, 1440]) {
