@@ -12,7 +12,13 @@ export function GuideHero() {
       <div className="wrap grid items-center gap-9 min-[851px]:grid-cols-2">
         <div className="max-w-xl justify-self-center">
           <p className="flex items-center gap-3 text-sm uppercase tracking-widest font-extrabold">
-            <BookOpen aria-hidden /> Homeowner guide
+            <BookOpen aria-hidden />
+            <a
+              href="#homeowners"
+              className="text-white! underline underline-offset-4"
+            >
+              Homeowner guide
+            </a>
           </p>
           <h2 id="guide-title">{guide.title}</h2>
           <p className="text-lg">{guide.copy}</p>

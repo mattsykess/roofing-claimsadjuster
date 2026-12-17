@@ -1,5 +1,4 @@
 ﻿export const site = {
-  home: "https://www.infiniterestorations.com/",
   phone: "(847) 807-8668",
   tel: "tel:+18478078668",
   hours: "Monday–Friday, 9 AM–5 PM · Closed weekends",

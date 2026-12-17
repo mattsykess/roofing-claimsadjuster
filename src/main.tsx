@@ -1,6 +1,12 @@
-﻿import { createRoot } from "react-dom/client";
+import { questions } from "./data/homeownerFaq";
+import { ClaimGuide, Inspection } from "./homeowners";
+import { Projects } from "./components/Projects";
+import { Testimonials } from "./components/Testimonials";
+import { createRoot } from "react-dom/client";
 import { useState, useId } from "react";
 import {
+  ArrowDown,
+  BookOpen,
   Clock3,
   Phone,
   CheckCircle2,
@@ -20,7 +26,6 @@ import {
   breakdown,
   credibility,
   benefits,
-  faq,
   disclaimer,
 } from "./data/content";
 import { GuideHero } from "./components/GuideHero";
@@ -28,7 +33,7 @@ import "./index.css";
 
 function Logo() {
   return (
-    <a href={site.home}>
+    <a href="#main">
       <img
         className="logo"
         src="/claims-logo.png"
@@ -67,10 +72,10 @@ function Points({ items }: { items: string[] }) {
     </ul>
   );
 }
-function Accordion() {
+function Accordion({ items }: { items: string[][] }) {
   const id = useId();
   const [open, setOpen] = useState(-1);
-  return faq.map(([question, answer], i) => (
+  return items.map(([question, answer], i) => (
     <div className="panel mt-3" key={question}>
       <h3>
         <button
@@ -165,8 +170,13 @@ function App() {
               </p>
               <h1>{hero.title}</h1>
               <p className="max-w-xl text-lg md:text-xl">{hero.copy}</p>
-              <div className="flex flex-wrap gap-x-5 mt-5">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5">
                 <Action href="#contact">Get my free claim audit</Action>
+                <a href="#homeowners" className="guide-button">
+                  <BookOpen size={20} aria-hidden />
+                  Homeowner guide
+                  <ArrowDown size={17} aria-hidden />
+                </a>
               </div>
               <p className="flex items-center gap-2 mt-4 font-bold">
                 <ShieldCheck /> $0 upfront · No recovery, no fee
@@ -249,6 +259,31 @@ function App() {
           </div>
         </section>
         <GuideHero />
+
+        <ClaimGuide />
+        <Projects />
+        <Testimonials />
+        <section className="wrap blockspace" id="faq">
+          <h2 className="text-center">Frequently Asked Questions</h2>
+          <div className="grid lg:grid-cols-2 gap-7 mt-8">
+            <div>
+              <p className="tag">Questions roofing contractors ask</p>
+              <p className="panel mt-3 p-5 text-muted">
+                Contractor FAQs are under review.
+              </p>
+              <a className="inline-block mt-4" href="#contact">
+                Roofing contractors · Get my free claim audit
+              </a>
+            </div>
+            <div id="homeowner-faq">
+              <p className="tag">For Chicagoland homeowners</p>
+              <Accordion items={questions} />
+              <p className="panel mt-3 p-5 text-muted">
+                Additional homeowner FAQs are under review.
+              </p>
+            </div>
+          </div>
+        </section>
         <section id="contact" className="bg-mist blockspace">
           <div className="wrap split">
             <div>
@@ -280,23 +315,16 @@ function App() {
             <ClaimAuditForm />
           </div>
         </section>
-        <section className="wrap blockspace">
-          <Heading
-            center
-            tag="Frequently asked questions"
-            title="Questions roofing contractors ask"
-          />
-          <div className="max-w-4xl mx-auto">
-            <Accordion />
-          </div>
-        </section>
-        <section className="text-center blockspace wrap">
-          <h2>What did your last estimate miss?</h2>
-          <p className="mb-4">
-            Bring a previous or current claim for a free review.
-          </p>
-          <Action href="#contact" />
-        </section>
+        <div className="grid lg:grid-cols-2 gap-6 wrap blockspace text-center">
+          <section className="panel p-7 flex flex-col items-center justify-center">
+            <h2>What did your last estimate miss?</h2>
+            <p className="mb-4">
+              Bring a previous or current claim for a free review.
+            </p>
+            <Action href="#contact" />
+          </section>
+          <Inspection />
+        </div>
       </main>
       <Footer />
     </>

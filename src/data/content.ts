@@ -49,28 +49,6 @@ export const benefits = [
   "We’ll arrange to review your records and flag potentially missed items.",
   "Walk through the findings before deciding whether to proceed with a supplement.",
 ];
-export const faq = [
-  [
-    "Is this even legit with the carrier?",
-    "Completely. We only recover line items that are legitimately owed under code and the policy — the ones adjusters routinely leave out. This is documentation and negotiation, not inflating claims. Everything is backed by Xactimate line items and photos.",
-  ],
-  [
-    "What does it cost me?",
-    "10% of what we recover above your original estimate. Nothing upfront, no retainer, and $0 if we don't recover anything. On a $20k claim we'd typically recover ~$6k, our fee is ~$600, and you keep ~$5,400.",
-  ],
-  [
-    "Will this slow down my job?",
-    "No. You keep running your schedule. We handle the carrier back-and-forth in parallel so you're not stuck on hold or chasing re-inspections.",
-  ],
-  [
-    "I already supplement my own claims.",
-    "Great — then a free audit costs you nothing and proves us right or wrong. Most roofers who tell us that are still missing code upgrades, O&P, and steep/high charges worth thousands, because Xactimate rewards whoever documents it best.",
-  ],
-  [
-    "Are you going to go after my customers?",
-    "Never. We don't knock doors, we don't contact your homeowners, and we don't sell roofs. We're a claims-recovery partner — your customers and jobs stay 100% yours.",
-  ],
-];
 export const disclaimer =
   "Review is limited to legitimate, documented claim items. Outcomes vary and no recovery is guaranteed. Services are subject to agreed terms, authorization and applicable licensing limits.";
 export const consent =

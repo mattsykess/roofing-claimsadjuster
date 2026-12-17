@@ -75,7 +75,10 @@ try {
         assert(
           await p.evaluate(() =>
             [...document.links].every(
-              (a) => !a.hash || document.querySelector(a.hash),
+              (a) =>
+                a.origin !== location.origin ||
+                !a.hash ||
+                document.querySelector(a.hash),
             ),
           ),
         );
@@ -83,7 +86,15 @@ try {
           await p.locator(".mobile").getAttribute("href"),
           "tel:+18478078668",
         );
-        const q = p.locator("h3 button");
+        const q = p.locator("#faq h3 button");
+        assert.equal(await q.count(), 2);
+        assert.equal(
+          await p
+            .locator("#faq")
+            .getByText(/under review/)
+            .count(),
+          2,
+        );
         await q.first().press("Enter");
         await q.nth(1).press("Space");
         assert.equal(await q.first().getAttribute("aria-expanded"), "false");
@@ -187,6 +198,73 @@ try {
       assert.deepEqual(tokens, configured ? ["first", "second", "third"] : []);
       assert.deepEqual(sources, configured ? ["main", "main", "main"] : []);
       assert.deepEqual(errors, []);
+      if (!configured) {
+        await p.locator('.hero a[href="#homeowners"]').click();
+        assert.equal(new URL(p.url()).hash, "#homeowners");
+        assert.equal(await p.locator("main h1").count(), 1);
+        await p.waitForSelector("#inspection");
+        assert.equal(await p.locator(".hero").count(), 1);
+        assert.equal(await p.locator("#projects figure img").count(), 12);
+        assert.equal(await p.locator("#reviews figure").count(), 6);
+        assert.equal(
+          await p.locator('a[href*="infiniterestorations.com"]').count(),
+          0,
+        );
+        const readMore = p.locator("#reviews button").first();
+        await readMore.click();
+        assert.equal(await readMore.getAttribute("aria-expanded"), "true");
+        await readMore.click();
+        assert.equal(await readMore.getAttribute("aria-expanded"), "false");
+        await p.locator("figure img").evaluateAll((images) =>
+          Promise.all(
+            images.map((img) => {
+              img.loading = "eager";
+              return img.decode();
+            }),
+          ),
+        );
+        for (const width of [320, 390, 768, 1024, 1440]) {
+          await p.setViewportSize({ width, height: 900 });
+          assert(
+            await p.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            "Homeowner width " + width,
+          );
+        }
+        const sliders = p.locator("#projects input[type=range]");
+        assert.equal(await sliders.count(), 6);
+        const slider = sliders.first();
+        await slider.scrollIntoViewIfNeeded();
+        const box = await slider.boundingBox();
+        await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await p.mouse.down();
+        await p.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2, {
+          steps: 10,
+        });
+        await p.mouse.up();
+        assert(Math.abs(Number(await slider.inputValue()) - 80) <= 1);
+        assert.equal(await sliders.nth(1).inputValue(), "50");
+        await slider.press("Home");
+        assert.equal(await slider.inputValue(), "0");
+        await slider.press("End");
+        assert.equal(await slider.inputValue(), "100");
+        const question = p.locator("#homeowner-faq button").first();
+        await question.click();
+        assert.equal(await question.getAttribute("aria-expanded"), "true");
+        await p.locator('#homeowners a[href="#inspection"]').click();
+        assert.equal(
+          await p.locator("#inspection .action").getAttribute("href"),
+          "tel:+18478078668",
+        );
+        await p.locator('#contact + div a[href="#contact"]').click();
+        assert.equal(new URL(p.url()).hash, "#contact");
+        assert.equal(
+          await p.locator("#contact input[name=name]").inputValue(),
+          " Test ",
+        );
+        assert.deepEqual(errors, []);
+      }
       await p.close();
     } finally {
       await server.close();

@@ -264,7 +264,7 @@ small,
 button {
   cursor: pointer;
 }
-a:not(.action, .mobile) {
+a:not(.action, .mobile, .guide-button) {
   color: #075ca7;
   text-decoration: underline;
 }
@@ -272,6 +272,16 @@ a:not(.action, .mobile) {
   outline: 3px solid #ffbc36;
   outline-offset: 3px;
   box-shadow: 0 0 0 6px #123960;
+}
+.guide-button {
+  @apply inline-flex items-center justify-center gap-3 rounded-full border border-white/80 bg-[#052e55]/65 px-5 py-3 text-white font-bold shadow-md;
+  transition: background-color 0.18s, color 0.18s;
+}
+.guide-button:is(:hover, :focus-visible) {
+  @apply bg-white text-dark;
+}
+.guide-button:active {
+  @apply bg-mist;
 }
 .action {
   --size: 58px;
@@ -418,4 +428,35 @@ a:not(.action, .mobile) {
 
 .guide-hero {
   background: #105797;
+}
+
+.comparison-label {
+  @apply absolute top-4 rounded-md bg-action px-3 py-2 text-white text-sm font-bold shadow;
+}
+.comparison input[type="range"] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.comparison input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 48px;
+}
+.comparison input::-moz-range-thumb {
+  width: 1px;
+  height: 48px;
+  border: 0;
+}
+.comparison:has(:focus-visible) {
+  outline: 4px solid #ffbc36;
+  outline-offset: -4px;
 }
