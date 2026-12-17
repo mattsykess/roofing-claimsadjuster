@@ -36,13 +36,7 @@ body {
   background-attachment: fixed;
   line-height: 1.65;
 }
-:where(
-  main .panel:not(.featured, .form),
-  main section:not(.hero, .guide-hero) > p,
-  main section > .wrap > p,
-  main ul,
-  footer > .wrap p
-) {
+main .panel:not(.form) > strong {
   font-weight: 700;
 }
 .wrap {
@@ -68,27 +62,83 @@ footer .footer-bottom a {
   text-underline-offset: 3px;
 }
 header {
-  background: rgba(235, 247, 252, 0.58);
   border-bottom: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
     0 1px 0 rgba(7, 92, 167, 0.14),
     0 5px 18px rgba(10, 71, 117, 0.08);
   backdrop-filter: blur(16px) saturate(145%);
   -webkit-backdrop-filter: blur(16px) saturate(145%);
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background-color: rgba(235, 247, 252, 0.96);
+}
+html {
+  scroll-padding-top: 100px;
 }
 header .wrap {
-  display: grid;
-  justify-items: center;
+  @apply flex items-center justify-between gap-3;
+  height: 84px;
+}
+header .wrap .logo {
+  width: 152px;
+  height: 82px;
+}
+header nav {
+  display: flex;
   align-items: center;
-  padding-top: 4px;
+  gap: clamp(12px, 1.3vw, 25px);
 }
-header .logo {
-  width: 186px;
-  margin-bottom: -18px;
+header nav a[href] {
+  font: 700 15px var(--font-sans);
+  color: #153651;
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
 }
-header .action:last-child,
+header nav a[href]:is(:hover, [aria-current]) {
+  color: var(--color-dark);
+  border-color: var(--color-brand);
+}
+.menu-button {
+  display: none;
+}
+.audience {
+  @apply block rounded-xl bg-mist p-6 font-semibold;
+}
+.audience:hover {
+  background: #d7ebff;
+}
+.audience h3 {
+  margin-bottom: 12px;
+}
+@media (max-width: 1240px) {
+  header nav {
+    display: none;
+  }
+  header nav.expanded {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #f3f9ff;
+    display: grid;
+    gap: 0;
+    padding: 8px 24px 18px;
+    max-height: calc(100dvh - 160px);
+    overflow: auto;
+    box-shadow: 0 12px 20px #12396026;
+  }
+  .menu-button {
+    @apply flex items-center gap-2 text-dark font-bold p-3;
+    order: 3;
+  }
+}
+@media (max-width: 800px) {
+  header .action:last-child {
+    display: none;
+  }
+}
 .mobile {
   display: none;
 }
@@ -121,6 +171,7 @@ h3 {
 }
 .tag {
   font-size: 14px;
+  font-family: var(--font-sans);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -248,7 +299,7 @@ label {
 input,
 textarea {
   display: block;
-  font: 400 16px "Open Sans";
+  font: 400 16px var(--font-sans);
   width: 100%;
   min-height: 48px;
   padding: 11px;
@@ -296,7 +347,7 @@ a:not(.action, .mobile, .guide-button) {
   margin: 16px 0;
   padding: 6px 20px 6px calc(var(--size) + 10px);
   isolation: isolate;
-  font: 800 14px/1.35 Arial;
+  font: 800 14px/1.35 var(--font-sans);
   text-transform: uppercase;
   color: #0966b9;
   text-align: center;
@@ -383,23 +434,6 @@ a:not(.action, .mobile, .guide-button) {
   }
 }
 @media (min-width: 851px) {
-  header .wrap {
-    grid-template-columns: 1fr auto 1fr;
-    height: 100px;
-    padding: 0;
-  }
-  header .logo {
-    width: 218px;
-    height: 122px;
-    margin-bottom: -22px;
-  }
-  header .wrap > .logo {
-    grid-column: 2;
-  }
-  header .action:last-child {
-    display: inline-flex;
-    justify-self: end;
-  }
   .logo {
     width: clamp(230px, 27vw, 380px);
     height: 126px;
@@ -520,4 +554,136 @@ a:not(.action, .mobile, .guide-button) {
   #faq button:hover {
     color: var(--color-brand);
   }
+}
+
+.claim-info summary::-webkit-details-marker {
+  display: none;
+}
+.claim-info[open] summary svg:last-child {
+  transform: rotate(45deg);
+}
+.claim-steps {
+  --step: 46px;
+  position: relative;
+  max-width: 1040px;
+  margin: auto;
+  text-align: left;
+}
+.claim-steps li {
+  position: relative;
+}
+.claim-steps li:not(:last-child) {
+  padding-bottom: 18px;
+}
+.claim-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  background: #8fbde2;
+  width: 2px;
+  left: 22px;
+  top: var(--step);
+  bottom: 0;
+  transform-origin: top;
+}
+.claim-steps button {
+  @apply relative flex items-center gap-3 text-dark font-heading font-bold text-lg rounded-md text-left;
+}
+.step-number {
+  @apply grid place-items-center rounded-full border-2 bg-white border-brand font-sans text-base shrink-0;
+  width: var(--step);
+  height: var(--step);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.claim-steps button:hover .step-number {
+  background: #dbeeff;
+}
+.claim-steps [aria-expanded="true"] .step-number {
+  @apply text-white bg-dark border-dark;
+  box-shadow: 0 0 0 5px #c3e3ff;
+}
+.claim-steps p {
+  margin: 4px 0 0 58px;
+  color: #334155;
+}
+@media (min-width: 768px) {
+  .claim-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+  .claim-steps li {
+    display: contents;
+  }
+  .claim-steps li:not(:last-child)::before {
+    display: none;
+  }
+  .claim-steps::before {
+    content: "";
+    position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    top: 22px;
+    height: 2px;
+    background: #8fbde2;
+    transform-origin: left;
+  }
+  .claim-steps button {
+    flex-direction: column;
+    grid-row: 1;
+    text-align: center;
+    padding: 0 6px;
+  }
+  .claim-steps p {
+    grid-column: 1/-1;
+    grid-row: 2;
+    max-width: 680px;
+    margin: 18px auto 0;
+    min-height: 3.3em;
+  }
+}
+@keyframes draw-line {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes draw-down {
+  from {
+    scale: 1 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .claim-steps.scroll-reveal::before {
+    animation: draw-line 0.46s ease-out;
+  }
+  .claim-steps.scroll-reveal li:not(:last-child)::before {
+    animation: draw-down 0.46s ease-out;
+  }
+  .claim-steps.scroll-reveal .step-number {
+    animation: rise-in 0.25s backwards;
+  }
+  .claim-steps li:nth-child(2) .step-number {
+    animation-delay: 65ms;
+  }
+  .claim-steps li:nth-child(3) .step-number {
+    animation-delay: 130ms;
+  }
+  .claim-steps li:nth-child(4) .step-number {
+    animation-delay: 195ms;
+  }
+  .claim-steps p:not([hidden]),
+  .claim-info[open] > div {
+    animation: rise-in 0.25s ease-out;
+  }
+}
+
+#homeowner-heading {
+  margin-inline: auto;
+}
+
+#homeowners h3:not(.tag) {
+  font-size: clamp(24px, 2.2vw, 32px);
+  color: var(--color-ink);
 }

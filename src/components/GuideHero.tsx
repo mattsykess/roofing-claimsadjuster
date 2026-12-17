@@ -1,6 +1,7 @@
-﻿import { Expand, BookOpen } from "lucide-react";
-import { homeownerGuide as guide } from "../data/content";
 import { BrandButton } from "./BrandButton";
+import { site } from "../config/site";
+import { Expand, BookOpen, Phone } from "lucide-react";
+import { homeownerGuide as guide } from "../data/content";
 
 export function GuideHero() {
   const full = "/claim-guide-1440.webp";
@@ -9,21 +10,33 @@ export function GuideHero() {
       aria-labelledby="guide-title"
       className="guide-hero blockspace text-white"
     >
-      <div className="wrap grid items-center gap-9 min-[851px]:grid-cols-2">
+      <div className="wrap max-w-[1200px] grid items-center gap-9 min-[851px]:grid-cols-2">
         <div className="max-w-xl justify-self-center">
           <p className="flex items-center gap-3 text-sm uppercase tracking-widest font-extrabold">
             <BookOpen aria-hidden />
-            <a
-              href="#homeowners"
-              className="text-white! underline underline-offset-4"
-            >
-              Homeowner guide
-            </a>
+            Homeowner guide
           </p>
           <h2 id="guide-title">{guide.title}</h2>
           <p className="text-lg">{guide.copy}</p>
-          <p className="mt-5 mb-3">{guide.contractor}</p>
-          <BrandButton href="#contact">Get my free claim audit</BrandButton>
+          <section
+            id="inspection"
+            aria-labelledby="inspection-heading"
+            className="mt-7 border-t border-white/30 pt-6"
+          >
+            <h3 id="inspection-heading" className="text-white! text-2xl mb-3">
+              Request a Free Inspection
+            </h3>
+            <p className="max-w-xl mx-auto font-normal">
+              Call our office to request a roof inspection. If your adjuster has
+              already scheduled a visit, have the date and time handy.
+            </p>
+            <BrandButton href={site.tel} icon={Phone}>
+              {"Call " + site.phone}
+            </BrandButton>
+            <p className="text-sm text-blue-100">
+              Your insurer determines coverage and payment.
+            </p>
+          </section>
         </div>
         <a
           href={full}

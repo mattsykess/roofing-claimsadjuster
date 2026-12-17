@@ -1,13 +1,14 @@
+import { useState } from "react";
 import {
+  Info,
+  Plus,
   Camera,
   House,
   MapPin,
   Users,
   CalendarDays,
-  Phone,
 } from "lucide-react";
 import { BrandButton } from "./components/BrandButton";
-import { site } from "./config/site";
 
 const services = [
   {
@@ -44,23 +45,54 @@ const steps = [
     "Your contractor completes the agreed repairs, cleans up and walks through the finished work with you.",
   ],
 ];
+
+function ClaimTimeline() {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="mt-12 text-center">
+      <p className="tag">Our process</p>
+      <h3 className="mt-2 mb-7 text-ink text-2xl md:text-3xl">
+        From storm damage to restoration
+      </h3>
+      <ol className="claim-steps" aria-label="Our process">
+        {steps.map(([title, text], i) => (
+          <li key={title}>
+            <button
+              type="button"
+              aria-expanded={active === i}
+              aria-controls={"step-" + i}
+              onClick={() => setActive(active === i ? -1 : i)}
+            >
+              <span className="step-number">0{i + 1}</span>
+              {title}
+            </button>
+            <p id={"step-" + i} hidden={active !== i}>
+              {text}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function ClaimGuide() {
   return (
     <section
       id="homeowners"
       aria-labelledby="homeowner-heading"
-      className="wrap blockspace"
+      className="blockspace mb-12 bg-sky-50/80"
     >
-      <div className="grid items-center gap-8 lg:grid-cols-2">
-        <div>
-          <p className="tag flex items-center gap-2">
-            <MapPin size={20} aria-hidden />
+      <div className="wrap max-w-[1200px]">
+        <div className="text-center">
+          <p className="tag flex justify-center items-center gap-2">
+            <MapPin size={19} aria-hidden />
             For Chicagoland homeowners
           </p>
-          <h2 id="homeowner-heading">
+          <h2 id="homeowner-heading" className="mx-auto max-w-3xl">
             Need Help With Your Roof Insurance Claim?
           </h2>
-          <p className="max-w-xl text-lg md:text-xl">
+          <p className="mx-auto mb-3 max-w-2xl text-lg text-slate-700">
             If a storm left you with missing shingles or a new leak, we can help
             you document the damage and understand the repair estimate.
           </p>
@@ -68,70 +100,46 @@ export function ClaimGuide() {
             Request a Free Inspection
           </BrandButton>
         </div>
-        <div className="panel p-7">
-          <h2>Understanding Insurance Claims</h2>
-          <div className="grid gap-4 font-normal">
-            <p>
-              A claim is a request for your insurer to pay for damage under your
-              policy. You report what happened. An insurance adjuster reviews
-              the evidence and may visit your home.
-            </p>
-            <p>
-              Your contractor explains the repairs and their cost. Your insurer
-              decides which costs the policy covers. Your deductible is the part
-              of a covered loss you pay.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="grid lg:grid-cols-2 gap-9 mt-10 border-t border-dark/25 pt-9">
-        <div>
-          <h2>How We Help</h2>
+        <h3 className="tag text-center mt-6 mb-4 font-sans">How We Help</h3>
+        <div className="grid md:grid-cols-3 gap-5">
           {services.map(({ Icon, title, text }) => (
-            <div className="flex gap-4 mt-6" key={title}>
-              <Icon className="text-dark shrink-0" size={30} aria-hidden />
-              <div>
-                <h3 className="mb-2">{title}</h3>
-                <p>{text}</p>
+            <article
+              className="rounded-xl border border-blue-100 bg-white/90 px-6 py-7 shadow-sm text-center"
+              key={title}
+            >
+              <div className="bg-mist rounded-full grid place-items-center size-14 mx-auto mb-4">
+                <Icon className="text-dark" size={28} aria-hidden />
               </div>
-            </div>
+              <h4 className="font-heading font-bold text-xl text-dark mb-2">
+                {title}
+              </h4>
+              <p className="text-slate-700">{text}</p>
+            </article>
           ))}
         </div>
-        <div>
-          <p className="tag">Our process</p>
-          <h2>From storm damage to restoration</h2>
-          <ol className="grid gap-5">
-            {steps.map(([title, text], i) => (
-              <li key={title} className="flex gap-4">
-                <span className="text-white bg-dark rounded-full size-9 flex items-center justify-center shrink-0 font-bold">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="mb-1">{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ClaimTimeline />
+        <details className="claim-info mx-auto mt-8 max-w-4xl rounded-xl bg-white/90 border border-blue-200">
+          <summary className="flex items-center cursor-pointer gap-3 p-5 font-heading text-dark text-lg font-bold">
+            <Info aria-hidden className="shrink-0" />
+            Understanding Insurance Claims
+            <Plus aria-hidden className="ml-auto shrink-0" />
+          </summary>
+          <div className="px-5 pb-6 md:pl-14 text-slate-700">
+            <div className="grid gap-4 font-normal">
+              <p>
+                A claim is a request for your insurer to pay for damage under
+                your policy. You report what happened. An insurance adjuster
+                reviews the evidence and may visit your home.
+              </p>
+              <p>
+                Your contractor explains the repairs and their cost. Your
+                insurer decides which costs the policy covers. Your deductible
+                is the part of a covered loss you pay.
+              </p>
+            </div>
+          </div>
+        </details>
       </div>
-    </section>
-  );
-}
-export function Inspection() {
-  return (
-    <section id="inspection" className="panel p-7">
-      <h2>Request a Free Inspection</h2>
-      <p className="max-w-xl mx-auto font-normal">
-        Call our office to request a roof inspection. If your adjuster has
-        already scheduled a visit, have the date and time handy.
-      </p>
-      <BrandButton href={site.tel} icon={Phone}>
-        {"Call " + site.phone}
-      </BrandButton>
-      <p className="text-sm mt-2">
-        Your insurer determines coverage and payment.
-      </p>
     </section>
   );
 }

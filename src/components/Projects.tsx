@@ -98,7 +98,8 @@ function Comparison({ project }: { project: (typeof projects)[number] }) {
   );
 }
 
-export function Projects() {
+export function Projects({ limit }: { limit?: number }) {
+  const visible = projects.slice(0, limit);
   return (
     <section
       id="projects"
@@ -107,7 +108,7 @@ export function Projects() {
     >
       <div className="mx-auto mb-9 max-w-4xl rounded-xl bg-white/65 text-center px-6 py-7">
         <div className="tag mb-2">
-          <Count value={projects.length} /> featured projects
+          <Count value={visible.length} /> featured projects
         </div>
         <h2 id="project-heading" className="mt-0">
           Before and after
@@ -117,10 +118,15 @@ export function Projects() {
         </p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
-        {projects.map((project) => (
+        {visible.map((project) => (
           <Comparison project={project} key={project.title} />
         ))}
       </div>
+      {limit && (
+        <div className="text-center mt-7 font-bold">
+          <a href="/projects/">View all projects →</a>
+        </div>
+      )}
     </section>
   );
 }

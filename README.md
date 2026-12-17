@@ -6,6 +6,10 @@ A landing page for Illinois roofing contractors to request a free claim audit. B
 
 Keep this website independent of all CRMs. Do not build a CRM into the site or connect forms, content management, or user accounts to an internal or external CRM. Any future Supabase features must work independently.
 
+## Multi-page site
+
+Serve the full Vite build at the domain root with directory index support. Each route has its own index.html and React entry point. The homepage uses src/main.tsx. Other entries live in src/pages, with navigation and common sections in src/sections.tsx. The full campaign is at /increase-my-claim/. The static build requires a separate HubSpot publishing step.
+
 ## Run locally
 
 Use Node.js and npm. This project was tested with Node.js 26.

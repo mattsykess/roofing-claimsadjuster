@@ -41,7 +41,7 @@ try {
         sources.push(r.request().postDataJSON().source);
         return r.fulfill({ status, json: {} });
       });
-      await p.goto(server.resolvedUrls.local[0]);
+      await p.goto(server.resolvedUrls.local[0] + "increase-my-claim/");
       await p.waitForSelector("h1");
       assert.equal(await p.locator("form").count(), 1);
       assert.equal(await p.locator("#contact form").count(), 1);
@@ -204,6 +204,25 @@ try {
         assert.equal(new URL(p.url()).hash, "#homeowners");
         assert.equal(await p.locator("main h1").count(), 1);
         await p.waitForSelector("#inspection");
+        const steps = p.locator(".claim-steps button");
+        assert.equal(await steps.count(), 4);
+        for (const width of [375, 1440]) {
+          await p.setViewportSize({ width, height: 900 });
+          const first = await steps.first().boundingBox();
+          const last = await steps.last().boundingBox();
+          assert.equal(first.y === last.y, width === 1440);
+          for (let i = 0; i < 4; i++) {
+            if ((await steps.nth(i).getAttribute("aria-expanded")) === "false")
+              await steps.nth(i).click();
+            assert(await p.locator("#step-" + i).isVisible());
+            assert.equal(await p.locator(".claim-steps p:visible").count(), 1);
+          }
+          const info = p.locator(".claim-info summary");
+          await info.press("Enter");
+          assert(await p.locator(".claim-info p").first().isVisible());
+          await info.press("Enter");
+          assert(await p.locator(".claim-info p").first().isHidden());
+        }
         assert.equal(await p.locator(".hero").count(), 1);
         assert.equal(await p.locator("#projects figure img").count(), 12);
         assert.equal(await p.locator("#reviews figure").count(), 6);
@@ -258,12 +277,56 @@ try {
           await p.locator("#inspection .action").getAttribute("href"),
           "tel:+18478078668",
         );
-        await p.locator('#contact + div a[href="#contact"]').click();
+        await p.locator('.hero a[href="#contact"]').click();
         assert.equal(new URL(p.url()).hash, "#contact");
         assert.equal(
           await p.locator("#contact input[name=name]").inputValue(),
           " Test ",
         );
+        assert.deepEqual(errors, []);
+      }
+      if (!configured) {
+        const titles = new Set([await p.title()]);
+        const routes = await p
+          .locator("nav a")
+          .evaluateAll((links) => links.map((a) => a.href));
+        assert.equal(routes.length, 9);
+        for (const url of routes) {
+          const response = await p.goto(url);
+          assert.equal(response.status(), 200);
+          await p.waitForSelector("main h1");
+          assert.equal(await p.locator("h1").count(), 1);
+          assert.equal(await p.locator("nav [aria-current]").count(), 1);
+          assert.equal(
+            await p.locator('footer a[href="/increase-my-claim/"]').count(),
+            0,
+          );
+          const path = new URL(url).pathname;
+          assert.equal(
+            await p
+              .getByText("Get my free claim audit", { exact: true })
+              .count(),
+            ["/", "/contractors/", "/contact/"].includes(path) ? 1 : 0,
+            path,
+          );
+          titles.add(await p.title());
+          await p.evaluate(() => document.fonts.ready);
+          for (const width of [320, 1241, 1440]) {
+            await p.setViewportSize({ width, height: 800 });
+            assert(
+              await p.evaluate(
+                () => document.documentElement.scrollWidth <= innerWidth,
+              ),
+              url + " at " + width,
+            );
+          }
+        }
+        assert.equal(titles.size, 10);
+        await p.setViewportSize({ width: 375, height: 800 });
+        await p.locator(".menu-button").click();
+        await p.locator('nav a[href="/homeowners/"]').click();
+        await p.waitForSelector("#homeowners");
+        assert.equal(new URL(p.url()).pathname, "/homeowners/");
         assert.deepEqual(errors, []);
       }
       await p.close();

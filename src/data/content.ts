@@ -57,8 +57,6 @@ export const consent =
 export const homeownerGuide = {
   title: "Help homeowners understand their storm claim",
   copy: "Use this guide to walk a homeowner through an inspection, the records that document damage and the steps from claim review to restoration.",
-  contractor:
-    "Reviewing a carrier estimate for your roofing job? Request a free contractor audit below.",
   summary:
     "This Farmers homeowner flyer covers a storm damage inspection, NOAA weather reports, photos, measurements, claim management and restoration of roofs, siding, gutters and windows. It lists Illinois public adjuster and roofer licensing and gives (224) 201-1009 for inspection inquiries.",
 };

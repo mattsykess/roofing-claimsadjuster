@@ -114,7 +114,8 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
   );
 }
 
-export function Testimonials() {
+export function Testimonials({ limit }: { limit?: number }) {
+  const visible = reviews.slice(0, limit);
   return (
     <section
       id="reviews"
@@ -122,7 +123,7 @@ export function Testimonials() {
       className="wrap panel pad text-center"
     >
       <div className="tag mb-2">
-        <Count value={reviews.length} /> featured reviews
+        <Count value={visible.length} /> featured reviews
       </div>
       <h2 id="review-heading" className="mt-0">
         Customer Reviews
@@ -132,10 +133,15 @@ export function Testimonials() {
         insurance claims, repairs and customer service.
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 mt-16 font-normal">
-        {reviews.map((review) => (
+        {visible.map((review) => (
           <ReviewCard review={review} key={review.name} />
         ))}
       </div>
+      {limit && (
+        <div className="text-center mt-7 font-bold">
+          <a href="/reviews/">View all reviews →</a>
+        </div>
+      )}
     </section>
   );
 }

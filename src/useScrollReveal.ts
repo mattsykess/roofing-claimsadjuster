@@ -13,18 +13,25 @@ export function useScrollReveal() {
           !entry.target.matches(":focus-within") &&
           window.matchMedia("(prefers-reduced-motion: no-preference)").matches
         ) {
-          const clear = () => entry.target.classList.remove("scroll-reveal");
-          entry.target.addEventListener("animationend", clear, { once: true });
-          entry.target.addEventListener("animationcancel", clear, {
-            once: true,
-          });
+          const clear = (event: Event) => {
+            if (
+              event.target !== entry.target ||
+              (event as AnimationEvent).pseudoElement
+            )
+              return;
+            entry.target.classList.remove("scroll-reveal");
+            entry.target.removeEventListener("animationend", clear);
+            entry.target.removeEventListener("animationcancel", clear);
+          };
+          entry.target.addEventListener("animationend", clear);
+          entry.target.addEventListener("animationcancel", clear);
           entry.target.classList.add("scroll-reveal");
         }
       }
     });
     document
       .querySelectorAll(
-        "#main section:not(#contact) h2, #main .grid4 > *, #how-it-works article, #homeowners li, #projects figure, #reviews figure, #main .split > img",
+        "#main section:not(#contact) h2, #main .grid4 > *, #how-it-works article, #homeowners article, .claim-steps, #projects figure, #reviews figure, #main .split > img",
       )
       .forEach((element) => observer.observe(element));
     return () => observer.disconnect();

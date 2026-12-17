@@ -9,15 +9,34 @@ export default defineConfig(({ mode }) => {
       ? new URL(value).href
       : "";
   }
-  const canonical = approved("VITE_CANONICAL_URL");
+  const baseUrl = approved("VITE_CANONICAL_URL");
   const image = approved("VITE_SOCIAL_IMAGE");
   return {
+    build: {
+      rolldownOptions: {
+        input: [
+          "index.html",
+          "contractors/index.html",
+          "homeowners/index.html",
+          "how-it-works/index.html",
+          "projects/index.html",
+          "reviews/index.html",
+          "about/index.html",
+          "faq/index.html",
+          "contact/index.html",
+          "increase-my-claim/index.html",
+        ],
+      },
+    },
     plugins: [
       react(),
       tailwind(),
       {
         name: "approved-metadata",
-        transformIndexHtml() {
+        transformIndexHtml(_, context) {
+          const canonical = baseUrl
+            ? new URL(context.path.replace(/index.html$/, ""), baseUrl).href
+            : "";
           return [
             ...(canonical
               ? [
