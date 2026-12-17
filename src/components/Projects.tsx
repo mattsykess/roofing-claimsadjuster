@@ -1,3 +1,4 @@
+import { Count } from "./Motion";
 import { useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 
@@ -105,6 +106,9 @@ export function Projects() {
       aria-labelledby="project-heading"
     >
       <div className="mx-auto mb-9 max-w-4xl rounded-xl bg-white/65 text-center px-6 py-7">
+        <div className="tag mb-2">
+          <Count value={projects.length} /> featured projects
+        </div>
         <h2 id="project-heading" className="mt-0">
           Before and after
         </h2>

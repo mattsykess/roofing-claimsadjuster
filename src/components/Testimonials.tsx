@@ -1,3 +1,4 @@
+import { Count } from "./Motion";
 import { useId, useState } from "react";
 
 const reviews = [
@@ -120,6 +121,9 @@ export function Testimonials() {
       aria-labelledby="review-heading"
       className="wrap panel pad text-center"
     >
+      <div className="tag mb-2">
+        <Count value={reviews.length} /> featured reviews
+      </div>
       <h2 id="review-heading" className="mt-0">
         Customer Reviews
       </h2>

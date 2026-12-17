@@ -275,7 +275,9 @@ a:not(.action, .mobile, .guide-button) {
 }
 .guide-button {
   @apply inline-flex items-center justify-center gap-3 rounded-full border border-white/80 bg-[#052e55]/65 px-5 py-3 text-white font-bold shadow-md;
-  transition: background-color 0.18s, color 0.18s;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
 }
 .guide-button:is(:hover, :focus-visible) {
   @apply bg-white text-dark;
@@ -459,4 +461,63 @@ a:not(.action, .mobile, .guide-button) {
 .comparison:has(:focus-visible) {
   outline: 4px solid #ffbc36;
   outline-offset: -4px;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-reveal:not(:focus-within) {
+    animation: rise-in 480ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  }
+  @media (min-width: 768px) {
+    .grid > .scroll-reveal:nth-child(3n + 2),
+    .grid4 > .scroll-reveal:nth-child(2) {
+      animation-delay: 65ms;
+    }
+    .grid > .scroll-reveal:nth-child(3n),
+    .grid4 > .scroll-reveal:nth-child(n + 3) {
+      animation-delay: 130ms;
+    }
+  }
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.25s ease,
+    opacity 0.2s ease;
+}
+.faq-answer > div {
+  overflow: hidden;
+}
+.faq-answer[aria-hidden="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action span,
+  .guide-button svg:last-child,
+  #faq button {
+    transition:
+      transform 0.2s ease,
+      color 0.2s ease;
+  }
+  .action:not(:disabled):hover span {
+    transform: scale(1.06);
+  }
+  .guide-button:hover svg:last-child {
+    transform: translateY(3px);
+  }
+  #faq button:hover {
+    color: var(--color-brand);
+  }
 }

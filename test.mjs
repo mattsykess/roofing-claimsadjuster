@@ -86,6 +86,7 @@ try {
           await p.locator(".mobile").getAttribute("href"),
           "tel:+18478078668",
         );
+        assert.equal(await p.getByText("$5,400", { exact: true }).count(), 1);
         const q = p.locator("#faq h3 button");
         assert.equal(await q.count(), 2);
         assert.equal(

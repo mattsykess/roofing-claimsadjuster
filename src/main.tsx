@@ -1,3 +1,5 @@
+import { ReadingProgress } from "./components/Motion";
+import { useScrollReveal } from "./useScrollReveal";
 import { questions } from "./data/homeownerFaq";
 import { ClaimGuide, Inspection } from "./homeowners";
 import { Projects } from "./components/Projects";
@@ -88,9 +90,11 @@ function Accordion({ items }: { items: string[][] }) {
           {open === i ? <Minus /> : <Plus />}
         </button>
       </h3>
-      <p className="px-5 pb-5" id={id + i} hidden={i !== open}>
-        {answer}
-      </p>
+      <div className="faq-answer" id={id + i} aria-hidden={i !== open}>
+        <div>
+          <p className="px-5 pb-5">{answer}</p>
+        </div>
+      </div>
     </div>
   ));
 }
@@ -141,11 +145,13 @@ function Footer() {
   );
 }
 function App() {
+  useScrollReveal();
   return (
     <>
       <a className="sr-only focus:not-sr-only" href="#main">
         Skip to content
       </a>
+      <ReadingProgress />
       <header>
         <div className="wrap">
           <img

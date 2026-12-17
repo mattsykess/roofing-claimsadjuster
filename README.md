@@ -2,6 +2,10 @@
 
 A landing page for Illinois roofing contractors to request a free claim audit. Built with React, TypeScript, Vite and Tailwind CSS.
 
+## Project scope
+
+Keep this website independent of all CRMs. Do not build a CRM into the site or connect forms, content management, or user accounts to an internal or external CRM. Any future Supabase features must work independently.
+
 ## Run locally
 
 Use Node.js and npm. This project was tested with Node.js 26.
