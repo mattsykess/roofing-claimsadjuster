@@ -50,10 +50,8 @@ function ClaimTimeline() {
   const [active, setActive] = useState(0);
   return (
     <div className="mt-12 text-center">
-      <p className="tag">Our process</p>
-      <h3 className="mt-2 mb-7 text-ink text-2xl md:text-3xl">
-        From storm damage to restoration
-      </h3>
+      <p className="tag feature-count">Our process</p>
+      <h3 className="mt-2 mb-9 text-ink">From storm damage to restoration</h3>
       <ol className="claim-steps" aria-label="Our process">
         {steps.map(([title, text], i) => (
           <li key={title}>

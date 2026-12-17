@@ -24,7 +24,6 @@
   --color-action: #0c71cc;
   --color-border: #0c71cb;
   --color-footer: #0c71cb;
-  --color-assurance: #1155d9;
   --color-muted: #626568;
   --color-soft: rgba(248, 249, 252, 0.96);
   --shadow-brand: 0 18px 60px rgba(13, 43, 72, 0.14);
@@ -106,14 +105,51 @@ header nav a[href]:is(:hover, [aria-current]) {
 .menu-button {
   display: none;
 }
-.audience {
-  @apply block rounded-xl bg-mist p-6 font-semibold;
+.audience-section {
+  padding: clamp(20px, 3vw, 42px) 0 12px;
 }
-.audience:hover {
-  background: #d7ebff;
+.audience {
+  @apply relative isolate flex flex-col items-start justify-end overflow-hidden rounded-2xl border border-white/80 shadow-brand;
+  background: #062a50;
+  min-height: clamp(240px, 21vw, 315px);
+  padding: clamp(22px, 3vw, 44px);
+}
+.audience img,
+.audience::before {
+  @apply absolute inset-0 size-full object-cover;
+  z-index: -2;
+}
+.audience::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #052a50ed, #062a5070 80%),
+    linear-gradient(transparent 25%, #041e39d9);
+}
+.audience-icon {
+  @apply grid place-items-center size-14 rounded-full bg-white text-dark mb-5;
 }
 .audience h3 {
-  margin-bottom: 12px;
+  color: white;
+  font-size: clamp(25px, 2.3vw, 36px);
+}
+.audience-link {
+  @apply mt-4 inline-flex gap-3 items-center font-bold text-white;
+}
+.audience-link svg {
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audience img,
+  .audience-link svg {
+    transition: transform 0.35s ease;
+  }
+  .audience:is(:hover, :focus-visible) img {
+    transform: scale(1.05);
+  }
+  .audience:is(:hover, :focus-visible) .audience-link svg {
+    transform: translateX(5px);
+  }
 }
 @media (max-width: 1240px) {
   header nav {
@@ -257,7 +293,7 @@ h3 {
   @apply bg-soft rounded-[10px] border border-border shadow-brand;
 }
 .panel strong {
-  @apply block text-assurance mb-2;
+  @apply block text-dark mb-2;
   text-transform: none;
   font-size: clamp(24px, 2.2vw, 36px);
 }
@@ -318,7 +354,25 @@ small,
 button {
   cursor: pointer;
 }
-a:not(.action, .mobile, .guide-button) {
+.view-all {
+  @apply inline-flex items-center justify-center gap-3 min-h-14 min-w-56 max-w-full px-6 py-3 rounded-full bg-dark text-white text-lg font-bold shadow-md;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.view-all:is(:hover, :focus-visible) {
+  background-color: #064981;
+  @apply shadow-lg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view-all svg {
+    transition: transform 0.2s;
+  }
+  .view-all:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+}
+a:not(.action, .mobile, .guide-button, .audience, .view-all) {
   color: #075ca7;
   text-decoration: underline;
 }
@@ -566,9 +620,9 @@ a:not(.action, .mobile, .guide-button) {
   transform: rotate(45deg);
 }
 .claim-steps {
-  --step: 46px;
+  --step: clamp(54px, 5vw, 68px);
   position: relative;
-  max-width: 1040px;
+  max-width: 1200px;
   margin: auto;
   text-align: left;
 }
@@ -583,16 +637,19 @@ a:not(.action, .mobile, .guide-button) {
   position: absolute;
   background: #8fbde2;
   width: 2px;
-  left: 22px;
+  left: calc(var(--step) / 2 - 1px);
   top: var(--step);
   bottom: 0;
   transform-origin: top;
 }
 .claim-steps button {
-  @apply relative flex items-center gap-3 text-dark font-heading font-bold text-lg rounded-md text-left;
+  @apply relative flex items-center gap-3 text-dark font-heading font-bold rounded-md text-left;
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.3;
 }
 .step-number {
-  @apply grid place-items-center rounded-full border-2 bg-white border-brand font-sans text-base shrink-0;
+  @apply grid place-items-center rounded-full border-2 bg-white border-brand font-sans shrink-0;
+  font-size: clamp(20px, 1.65vw, 24px);
   width: var(--step);
   height: var(--step);
   transition:
@@ -608,7 +665,8 @@ a:not(.action, .mobile, .guide-button) {
   box-shadow: 0 0 0 5px #c3e3ff;
 }
 .claim-steps p {
-  margin: 4px 0 0 58px;
+  margin: 6px 0 0 calc(var(--step) + 12px);
+  font-size: clamp(18px, 1.35vw, 21px);
   color: #334155;
 }
 @media (min-width: 768px) {
@@ -628,7 +686,7 @@ a:not(.action, .mobile, .guide-button) {
     position: absolute;
     left: 12.5%;
     right: 12.5%;
-    top: 22px;
+    top: calc(var(--step) / 2 - 1px);
     height: 2px;
     background: #8fbde2;
     transform-origin: left;
@@ -642,8 +700,8 @@ a:not(.action, .mobile, .guide-button) {
   .claim-steps p {
     grid-column: 1/-1;
     grid-row: 2;
-    max-width: 680px;
-    margin: 18px auto 0;
+    max-width: 820px;
+    margin: 24px auto 0;
     min-height: 3.3em;
   }
 }
@@ -686,8 +744,12 @@ a:not(.action, .mobile, .guide-button) {
   margin-inline: auto;
 }
 
+.tag.feature-count {
+  font-size: clamp(18px, 1.6vw, 23px);
+  letter-spacing: 0.065em;
+}
 #homeowners h3:not(.tag) {
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(30px, 3vw, 42px);
   color: var(--color-ink);
 }
 
@@ -755,5 +817,64 @@ a:not(.action, .mobile, .guide-button) {
   }
   .brand-set img {
     max-width: 85%;
+  }
+}
+
+.estimate-intro {
+  background: rgb(241 248 255 / 78%);
+  padding-block: clamp(34px, 4vw, 64px);
+}
+.estimate-intro .wrap,
+.about-approach {
+  max-width: 1260px;
+}
+.estimate-intro .wrap {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.estimate-intro h2,
+.about-approach h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin-bottom: 0;
+}
+.estimate-copy {
+  display: grid;
+  gap: 14px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  color: #21364b;
+}
+.about-approach {
+  margin-block: clamp(36px, 5vw, 80px);
+}
+.about-approach h2 {
+  margin: 0 0 18px;
+}
+.about-approach img {
+  box-shadow: var(--shadow-brand);
+}
+.about-approach h3 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+@media (min-width: 981px) {
+  .estimate-intro .wrap {
+    grid-template-columns: 2fr 3fr;
+    gap: 5%;
+  }
+  .estimate-copy {
+    border-left: 2px solid #0972ce44;
+    padding-left: clamp(32px, 4vw, 60px);
+  }
+  .about-approach {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .about-approach img {
+    height: 100%;
+    max-height: 540px;
+  }
+}
+@media (max-width: 980px) {
+  .about-approach img {
+    order: 1;
   }
 }

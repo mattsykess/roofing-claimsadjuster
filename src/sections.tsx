@@ -8,6 +8,7 @@ import {
   X,
   ArrowDown,
   BookOpen,
+  FileSearch,
   Clock3,
   Phone,
   CheckCircle2,
@@ -189,18 +190,24 @@ export function Hero({ page }: { page: "home" | "contractors" | "campaign" }) {
 
 export function Problem() {
   return (
-    <>
-      <section className="wrap panel pad">
-        <Heading
-          tag="Incomplete estimates"
-          title="Missing line items can shrink your margin"
-        />
-        <p>{problem}</p>
-      </section>
-    </>
+    <section className="estimate-intro" aria-labelledby="estimate-title">
+      <div className="wrap">
+        <div>
+          <p className="tag flex gap-3 items-center">
+            <FileSearch aria-hidden size={26} />
+            Incomplete estimates
+          </p>
+          <h2 id="estimate-title">Missing line items can shrink your margin</h2>
+        </div>
+        <div className="estimate-copy">
+          <p>{problem.example}</p>
+          <p>{problem.review}</p>
+          <p className="text-dark font-semibold">{problem.note}</p>
+        </div>
+      </div>
+    </section>
   );
 }
-
 export function Process() {
   return (
     <>
@@ -258,10 +265,14 @@ export function Example() {
   );
 }
 
-export function Approach() {
+export function Approach({ about = false }: { about?: boolean }) {
   return (
     <>
-      <section className="wrap split blockspace">
+      <section
+        className={
+          about ? "wrap split about-approach" : "wrap split blockspace"
+        }
+      >
         <img
           loading="lazy"
           className="rounded-xl w-full max-h-96 object-cover"
@@ -273,10 +284,21 @@ export function Approach() {
           alt="Contractor inspecting shingles from a ladder"
         />
         <div>
-          <Heading
-            tag="For roofing crews"
-            title="A review grounded in the work on site"
-          />
+          {about ? (
+            <>
+              <h2>{hero.audience}</h2>
+              <p className="text-lg leading-relaxed">{hero.copy}</p>
+              <div className="mt-7 pt-6 border-t border-dark/25">
+                <p className="tag">For roofing crews</p>
+                <h3 className="mt-2">A review grounded in the work on site</h3>
+              </div>
+            </>
+          ) : (
+            <Heading
+              tag="For roofing crews"
+              title="A review grounded in the work on site"
+            />
+          )}
           <Points items={credibility} />
         </div>
       </section>

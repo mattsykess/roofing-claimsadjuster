@@ -15,8 +15,13 @@ export const assurances = [
   ["$0 upfront", "No initial service fee"],
   ["No recovery", "No service fee"],
 ];
-export const problem =
-  "A carrier estimate may cover the shingles but miss the labor to remove and reinstall flashing. When your crew still has to do the work, that gap can cut into your margin. We check roof height and pitch, ice and water protection, applicable code upgrades, overhead and profit, and detach-and-reset work against the job records. Eligibility depends on the project and policy.";
+export const problem = {
+  example:
+    "A carrier estimate may cover the shingles but miss the labor to remove and reinstall flashing. When your crew still has to do the work, that gap can cut into your margin.",
+  review:
+    "We check roof height and pitch, ice and water protection, applicable code upgrades, overhead and profit, and detach-and-reset work against the job records.",
+  note: "Eligibility depends on the project and policy.",
+};
 export const steps = [
   [
     "Send the estimate",

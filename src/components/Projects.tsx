@@ -1,6 +1,6 @@
 import { Count } from "./Motion";
 import { useState } from "react";
-import { MoveHorizontal } from "lucide-react";
+import { ArrowRight, MoveHorizontal } from "lucide-react";
 
 const projects = [
   {
@@ -107,7 +107,7 @@ export function Projects({ limit }: { limit?: number }) {
       aria-labelledby="project-heading"
     >
       <div className="mx-auto mb-9 max-w-4xl rounded-xl bg-white/65 text-center px-6 py-7">
-        <div className="tag mb-2">
+        <div className="tag feature-count mb-2">
           <Count value={visible.length} /> featured projects
         </div>
         <h2 id="project-heading" className="mt-0">
@@ -123,8 +123,10 @@ export function Projects({ limit }: { limit?: number }) {
         ))}
       </div>
       {limit && (
-        <div className="text-center mt-7 font-bold">
-          <a href="/projects/">View all projects →</a>
+        <div className="text-center mt-9">
+          <a className="view-all" href="/projects/">
+            View all projects <ArrowRight size={22} aria-hidden />
+          </a>
         </div>
       )}
     </section>

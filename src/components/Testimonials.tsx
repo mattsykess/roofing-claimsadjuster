@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Count } from "./Motion";
 import { useId, useState } from "react";
 
@@ -122,7 +123,7 @@ export function Testimonials({ limit }: { limit?: number }) {
       aria-labelledby="review-heading"
       className="wrap panel pad text-center"
     >
-      <div className="tag mb-2">
+      <div className="tag feature-count mb-2">
         <Count value={visible.length} /> featured reviews
       </div>
       <h2 id="review-heading" className="mt-0">
@@ -138,8 +139,10 @@ export function Testimonials({ limit }: { limit?: number }) {
         ))}
       </div>
       {limit && (
-        <div className="text-center mt-7 font-bold">
-          <a href="/reviews/">View all reviews →</a>
+        <div className="text-center mt-9">
+          <a className="view-all" href="/reviews/">
+            View all reviews <ArrowRight size={22} aria-hidden />
+          </a>
         </div>
       )}
     </section>
