@@ -1,6 +1,7 @@
 import { ReadingProgress } from "./components/Motion";
 import { useScrollReveal } from "./useScrollReveal";
 import { questions } from "./data/homeownerFaq";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { type ReactNode, useRef, useEffect, useState, useId } from "react";
 import {
@@ -405,17 +406,22 @@ function Header() {
           aria-controls="primary"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />} Menu
+          {open ? <X /> : <Menu />} <span>Menu</span>
         </button>
         <nav id="primary" aria-label="Main" className={open ? "expanded" : ""}>
-          {links.map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              aria-current={href === path ? "page" : undefined}
-            >
-              {label}
-            </a>
+          {[links.slice(0, 4), links.slice(4)].map((group) => (
+            <div key={group[0][0]}>
+              {group.map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={href === path ? "page" : undefined}
+                >
+                  {label}
+                  {href === path && <span aria-hidden />}
+                </a>
+              ))}
+            </div>
           ))}
         </nav>
         <Action href={site.tel} icon={Phone}>
@@ -453,8 +459,37 @@ function Layout({ children, title }: { children: ReactNode; title?: string }) {
     </>
   );
 }
+// Only split the incoming snapshot, so pages of different heights never stretch.
+window.addEventListener("pagereveal", (event) => {
+  const transition = event.viewTransition;
+  if (!transition) return;
+  document.documentElement.classList.add("arriving");
+  const title = document.querySelector<HTMLElement>("main h1");
+  const details = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      "main .split > img, main .grid > :is(article, figure, a), main .grid4 > *",
+    ),
+  )
+    .filter((element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.top < innerHeight && rect.bottom > 0;
+    })
+    .slice(0, 3);
+  if (title) title.style.viewTransitionName = "page-title";
+  details.forEach((element, index) => {
+    element.style.viewTransitionName = `detail-${index + 1}`;
+  });
+  transition.finished.finally(() => {
+    document.documentElement.classList.remove("arriving");
+    title?.style.removeProperty("view-transition-name");
+    details.forEach((element) =>
+      element.style.removeProperty("view-transition-name"),
+    );
+  });
+});
+
 export function mount(children: ReactNode, title?: string) {
-  createRoot(document.getElementById("root")!).render(
-    <Layout title={title}>{children}</Layout>,
-  );
+  const root = createRoot(document.getElementById("root")!);
+  // Commit before the browser captures the incoming page for the transition.
+  flushSync(() => root.render(<Layout title={title}>{children}</Layout>));
 }

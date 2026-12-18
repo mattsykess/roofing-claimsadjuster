@@ -33,7 +33,11 @@ export function useScrollReveal() {
       .querySelectorAll(
         "#main section:not(#contact) h2, #main .grid4 > *, #how-it-works article, #homeowners article, .claim-steps, #projects figure, #reviews figure, #main .split > img",
       )
-      .forEach((element) => observer.observe(element));
+      .forEach((element) => {
+        // Never hide content that was visible in the initial page snapshot.
+        if (element.getBoundingClientRect().top >= window.innerHeight)
+          observer.observe(element);
+      });
     return () => observer.disconnect();
   }, []);
 }

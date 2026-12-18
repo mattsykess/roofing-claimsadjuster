@@ -30,6 +30,31 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
+      {
+        name: "wait-for-page-render",
+        transformIndexHtml: {
+          order: "post",
+          handler(html) {
+            // Keep the previous page visible while the entry module loads.
+            const entry = html.match(
+              /<script type="module" src="\/src\/[^"]+"><\/script>/,
+            );
+            if (entry) {
+              const script = entry[0].replace(
+                "<script",
+                '<script blocking="render"',
+              );
+              return html
+                .replace(entry[0], "")
+                .replace("</head>", script + "</head>");
+            }
+            return html.replace(
+              /<script type="module" ([^>]*src="\/assets\/[^>]+)>/,
+              '<script type="module" blocking="render" $1>',
+            );
+          },
+        },
+      },
       tailwind(),
       {
         name: "approved-metadata",

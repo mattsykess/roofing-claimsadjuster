@@ -49,7 +49,7 @@ try {
       await p.evaluate(() => document.fonts.ready);
       if (!configured) {
         for (const width of [
-          320, 375, 390, 768, 850, 980, 1024, 1280, 1440, 1920,
+          192, 246, 280, 320, 375, 390, 768, 850, 980, 1024, 1280, 1440, 1920,
         ]) {
           await p.setViewportSize({ width, height: 900 });
           assert(
@@ -342,11 +342,24 @@ try {
           }
           titles.add(await p.title());
           await p.evaluate(() => document.fonts.ready);
-          for (const width of [320, 1241, 1440]) {
+          for (const width of [
+            192, 246, 280, 320, 375, 768, 1024, 1241, 1361, 1440,
+          ]) {
             await p.setViewportSize({ width, height: 800 });
             assert(
               await p.evaluate(
-                () => document.documentElement.scrollWidth <= innerWidth,
+                () =>
+                  document.documentElement.scrollWidth <= innerWidth &&
+                  [
+                    ...document.querySelectorAll(".review-card, .view-all"),
+                  ].every((el) => {
+                    const box = el.getBoundingClientRect();
+                    const parent = el.parentElement.getBoundingClientRect();
+                    return (
+                      box.left >= parent.left - 1 &&
+                      box.right <= parent.right + 1
+                    );
+                  }),
               ),
               url + " at " + width,
             );
