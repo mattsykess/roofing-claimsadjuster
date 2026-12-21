@@ -1,10 +1,11 @@
+import { asset } from "../config/site";
 import { BrandButton } from "./BrandButton";
 import { site } from "../config/site";
 import { Expand, BookOpen, Phone } from "lucide-react";
 import { homeownerGuide as guide } from "../data/content";
 
 export function GuideHero() {
-  const full = "/claim-guide-1440.webp";
+  const full = asset("/claim-guide-1440.webp");
   return (
     <section
       aria-labelledby="guide-title"
@@ -41,12 +42,14 @@ export function GuideHero() {
         <a
           href={full}
           className="guide-preview block w-full max-w-[440px] justify-self-center rounded-xl"
-          aria-label="View the full-size homeowner guide"
+          aria-label="View full-size guide for homeowners"
           aria-describedby="guide-summary"
         >
           <img
             src={full}
-            srcSet={"/claim-guide-720.webp 720w, " + full + " 1440w"}
+            srcSet={
+              asset("/claim-guide-720.webp") + " 720w, " + full + " 1440w"
+            }
             sizes="(max-width: 480px) 94vw, 440px"
             width="1440"
             height="1875"

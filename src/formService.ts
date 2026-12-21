@@ -1,4 +1,4 @@
-﻿import { site } from "./config/site";
+﻿import { site, wp } from "./config/site";
 const phonePattern =
   /^(?:\+?1[ .-]?)?(?:\([2-9]\d{2}\)|[2-9]\d{2})[ .-]?[2-9]\d{2}[ .-]?\d{4}$/;
 const emailPattern =
@@ -34,12 +34,15 @@ export function fieldError(name: Field, raw: string) {
   return "";
 }
 export async function submit(data: Record<string, string>) {
-  if (!/^https:\/\/formspree\.io\/f\/[\w-]+$/.test(site.endpoint))
+  if (!wp && !/^https:\/\/formspree\.io\/f\/[\w-]+$/.test(site.endpoint))
     return "missing";
   try {
+    if (wp && new URL(site.endpoint, location.href).origin !== location.origin)
+      return "missing";
     const response = await fetch(site.endpoint, {
       method: "POST",
       headers: {
+        ...(wp ? { "X-Claims-Form": "audit" } : {}),
         Accept: "application/json",
         "Content-Type": "application/json",
       },
@@ -47,6 +50,10 @@ export async function submit(data: Record<string, string>) {
       signal: AbortSignal.timeout(20000),
     });
     if (response.status === 429) return "limited";
+    if (wp)
+      return response.ok && (await response.json())?.success === true
+        ? "success"
+        : "failure";
     return response.ok ? "success" : "failure";
   } catch {
     return "failure";

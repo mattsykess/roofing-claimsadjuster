@@ -1,3 +1,4 @@
+import { asset, pageUrl } from "../config/site";
 import { ArrowRight } from "lucide-react";
 import { Count } from "./Motion";
 import { useId, useState } from "react";
@@ -67,7 +68,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
           {photo ? (
             <img
               className="size-full object-cover"
-              src={"/" + photo + ".webp"}
+              src={asset("/" + photo + ".webp")}
               alt=""
               width="62"
               height="62"
@@ -140,7 +141,7 @@ export function Testimonials({ limit }: { limit?: number }) {
       </div>
       {limit && (
         <div className="text-center mt-9">
-          <a className="view-all" href="/reviews/">
+          <a className="view-all" href={pageUrl("/reviews/")}>
             View all reviews <ArrowRight size={22} aria-hidden />
           </a>
         </div>

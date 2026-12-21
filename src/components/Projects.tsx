@@ -1,3 +1,4 @@
+import { asset, pageUrl } from "../config/site";
 import { Count } from "./Motion";
 import { useState } from "react";
 import { ArrowRight, MoveHorizontal } from "lucide-react";
@@ -49,13 +50,13 @@ function Comparison({ project }: { project: (typeof projects)[number] }) {
       <div className="comparison relative aspect-[2/1] select-none overflow-hidden">
         <img
           className="absolute inset-0 size-full object-cover"
-          src={"/" + after}
+          src={asset("/" + after)}
           loading="lazy"
           alt={title + " after repairs"}
         />
         <img
           className="absolute inset-0 size-full object-cover"
-          src={"/" + before}
+          src={asset("/" + before)}
           loading="lazy"
           alt={title + " before repairs"}
           style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}
@@ -124,7 +125,7 @@ export function Projects({ limit }: { limit?: number }) {
       </div>
       {limit && (
         <div className="text-center mt-9">
-          <a className="view-all" href="/projects/">
+          <a className="view-all" href={pageUrl("/projects/")}>
             View all projects <ArrowRight size={22} aria-hidden />
           </a>
         </div>

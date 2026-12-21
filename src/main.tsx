@@ -1,3 +1,4 @@
+import { asset, pageUrl } from "./config/site";
 import { ArrowRight, HardHat, House } from "lucide-react";
 import { LogoMarquee } from "./components/LogoMarquee";
 import { Projects } from "./components/Projects";
@@ -31,8 +32,8 @@ mount(
             image: "/restoration-1.jpg",
           },
         ].map(({ href, title, action, Icon, image }) => (
-          <a className="audience" href={href} key={href}>
-            <img src={image} alt="" loading="lazy" />
+          <a className="audience" href={pageUrl(href)} key={href}>
+            <img src={asset(image)} alt="" loading="lazy" />
             <span className="audience-icon">
               <Icon size={29} aria-hidden />
             </span>

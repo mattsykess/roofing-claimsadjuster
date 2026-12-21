@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite Claims Adjusters | Background comparison</title>
+<style>
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:#082f54}
+nav{display:flex;justify-content:center;gap:6px;padding:8px}
+button{border:0;border-radius:6px;padding:10px;color:white;background:#174c79;font:bold 14px system-ui;cursor:pointer}
+button[aria-pressed=true]{background:#ace1ff;color:#082f54}
+iframe{border:0;width:100%;flex:1}
+</style>
+<nav>
+<button data-image="blueprint">Roof plans</button>
+<button data-image="waves">Infinity waves</button>
+<button data-image="roof">Blueprint to reality</button>
+</nav>
+<iframe title="Website preview" src="/"></iframe>
+<script>
+const frame=document.querySelector('iframe')
+const buttons=document.querySelectorAll('button')
+let selected='roof'
+function apply(){
+  frame.contentDocument?.body?.style.setProperty('--claims-background','url(/background-preview/'+selected+'.png)')
+  for(const button of buttons) button.setAttribute('aria-pressed',button.dataset.image===selected)
+}
+frame.onload=apply
+for(const button of buttons) button.onclick=()=>{selected=button.dataset.image;apply()}
+apply()
+</script>

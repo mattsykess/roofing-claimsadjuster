@@ -8,7 +8,7 @@ Keep this website independent of all CRMs. Do not build a CRM into the site or c
 
 ## Multi-page site
 
-Serve the full Vite build at the domain root with directory index support. Each route has its own index.html and React entry point. The homepage uses src/main.tsx. Other entries live in src/pages, with navigation and common sections in src/sections.tsx. The full campaign is at /increase-my-claim/. The static build requires a separate HubSpot publishing step.
+Serve the full Vite build at the domain root with directory index support. Each route has its own index.html and React entry point. The homepage uses src/main.tsx. Other entries live in src/pages, with navigation and common sections in src/sections.tsx. The full campaign is at /increase-my-claim/. For WordPress, run `npm run build:wordpress` and follow the [theme deployment guide](wordpress/DEPLOY.md).
 
 ## Run locally
 

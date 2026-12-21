@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
           "how-it-works/index.html",
           "projects/index.html",
           "reviews/index.html",
+          "service-areas/index.html",
           "about/index.html",
           "faq/index.html",
           "contact/index.html",

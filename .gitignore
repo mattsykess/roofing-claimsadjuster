@@ -5,3 +5,7 @@ dist
 reference/
 *.cjs
 preview.png
+
+.wp-test/
+release/
+qa-results.json

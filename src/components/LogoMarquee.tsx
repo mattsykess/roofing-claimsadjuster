@@ -1,3 +1,4 @@
+import { asset } from "../config/site";
 import { useState } from "react";
 
 const brands = [
@@ -34,7 +35,7 @@ export function LogoMarquee() {
               {brands.map(([file, name]) => (
                 <img
                   key={file}
-                  src={"/brands/" + file + ".avif"}
+                  src={asset("/brands/" + file + ".avif")}
                   alt={copy ? "" : name}
                   decoding="async"
                 />

@@ -2,12 +2,13 @@ import { ReadingProgress } from "./components/Motion";
 import { useScrollReveal } from "./useScrollReveal";
 import { questions } from "./data/homeownerFaq";
 import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { type ReactNode, useRef, useEffect, useState, useId } from "react";
 import {
   Menu,
   X,
   ArrowDown,
+  ArrowRight,
   BookOpen,
   FileSearch,
   Clock3,
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 import { BrandButton as Action } from "./components/BrandButton";
 import { ClaimAuditForm } from "./components/ClaimAuditForm";
-import { site } from "./config/site";
+import { site, asset, pageUrl, wp } from "./config/site";
 import {
   hero,
   assurances,
@@ -35,13 +36,14 @@ import "./index.css";
 
 function Logo() {
   return (
-    <a href="/">
+    <a href={pageUrl("/")}>
       <img
         className="logo"
-        src="/claims-logo.png"
+        src={asset("/claims-logo-720.webp")}
+        fetchPriority="high"
         alt="Infinite Claims Adjusters"
-        width="3840"
-        height="2203"
+        width="720"
+        height="413"
       />
     </a>
   );
@@ -117,7 +119,7 @@ function Card({
 function Footer() {
   return (
     <footer className="text-center">
-      <div className="wrap py-8 grid justify-items-center gap-4 md:grid-cols-3 items-center">
+      <div className="wrap footer-info py-8">
         <Logo />
         <div>
           <b>Office hours</b>
@@ -126,6 +128,7 @@ function Footer() {
         <div>
           <a href={site.tel}>{site.phone}</a>
           <p>{site.address}</p>
+          <a href={pageUrl("/service-areas/")}>Service Areas</a>
         </div>
       </div>
       <div className="footer-bottom">
@@ -159,10 +162,16 @@ export function Hero({ page }: { page: "home" | "contractors" | "campaign" }) {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5">
               {page === "contractors" ? (
                 <Action href="#how-it-works">How it works</Action>
-              ) : (
-                <Action
-                  href={page === "home" ? "/contact/#contact" : "#contact"}
+              ) : page === "home" ? (
+                <a
+                  className="audit-link"
+                  href={pageUrl("/contact/") + "#contact"}
                 >
+                  Get my free claim audit
+                  <ArrowRight aria-hidden className="shrink-0" />
+                </a>
+              ) : (
+                <Action href="#contact">
                   Get my free claim audit
                 </Action>
               )}
@@ -277,8 +286,10 @@ export function Approach({ about = false }: { about?: boolean }) {
         <img
           loading="lazy"
           className="rounded-xl w-full max-h-96 object-cover"
-          src="/1-1600.webp"
-          srcSet="/1-640.webp 640w, /1-1600.webp 736w"
+          src={asset("/1-1600.webp")}
+          srcSet={
+            asset("/1-640.webp") + " 640w, " + asset("/1-1600.webp") + " 736w"
+          }
           sizes="(max-width:980px) 95vw, 50vw"
           width="736"
           height="553"
@@ -375,6 +386,7 @@ const links = [
   ["/contractors/", "Contractors"],
   ["/homeowners/", "Homeowners"],
   ["/how-it-works/", "How it works"],
+  ["/service-areas/", "Service Areas"],
   ["/projects/", "Projects"],
   ["/reviews/", "Reviews"],
   ["/about/", "About"],
@@ -384,7 +396,7 @@ const links = [
 function Header() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const path = location.pathname.replace(/index.html$/, "");
+  const path = wp?.path ?? location.pathname.replace(/index.html$/, "");
   return (
     <header
       onKeyDown={(event) => {
@@ -409,12 +421,12 @@ function Header() {
           {open ? <X /> : <Menu />} <span>Menu</span>
         </button>
         <nav id="primary" aria-label="Main" className={open ? "expanded" : ""}>
-          {[links.slice(0, 4), links.slice(4)].map((group) => (
+          {[links.slice(0, 5), links.slice(5)].map((group) => (
             <div key={group[0][0]}>
               {group.map(([href, label]) => (
                 <a
                   key={href}
-                  href={href}
+                  href={pageUrl(href)}
                   aria-current={href === path ? "page" : undefined}
                 >
                   {label}
@@ -460,36 +472,48 @@ function Layout({ children, title }: { children: ReactNode; title?: string }) {
   );
 }
 // Only split the incoming snapshot, so pages of different heights never stretch.
-window.addEventListener("pagereveal", (event) => {
-  const transition = event.viewTransition;
-  if (!transition) return;
-  document.documentElement.classList.add("arriving");
-  const title = document.querySelector<HTMLElement>("main h1");
-  const details = Array.from(
-    document.querySelectorAll<HTMLElement>(
-      "main .split > img, main .grid > :is(article, figure, a), main .grid4 > *",
-    ),
-  )
-    .filter((element) => {
-      const rect = element.getBoundingClientRect();
-      return rect.top < innerHeight && rect.bottom > 0;
-    })
-    .slice(0, 3);
-  if (title) title.style.viewTransitionName = "page-title";
-  details.forEach((element, index) => {
-    element.style.viewTransitionName = `detail-${index + 1}`;
+if (!import.meta.env.SSR && !wp)
+  window.addEventListener("pagereveal", (event) => {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    document.documentElement.classList.add("arriving");
+    const title = document.querySelector<HTMLElement>("main h1");
+    const details = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "main .split > img, main .grid > :is(article, figure, a), main .grid4 > *",
+      ),
+    )
+      .filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.top < innerHeight && rect.bottom > 0;
+      })
+      .slice(0, 3);
+    if (title) title.style.viewTransitionName = "page-title";
+    details.forEach((element, index) => {
+      element.style.viewTransitionName = `detail-${index + 1}`;
+    });
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove("arriving");
+      title?.style.removeProperty("view-transition-name");
+      details.forEach((element) =>
+        element.style.removeProperty("view-transition-name"),
+      );
+    });
   });
-  transition.finished.finally(() => {
-    document.documentElement.classList.remove("arriving");
-    title?.style.removeProperty("view-transition-name");
-    details.forEach((element) =>
-      element.style.removeProperty("view-transition-name"),
-    );
-  });
-});
+
+export let initialPage: ReactNode;
 
 export function mount(children: ReactNode, title?: string) {
-  const root = createRoot(document.getElementById("root")!);
-  // Commit before the browser captures the incoming page for the transition.
-  flushSync(() => root.render(<Layout title={title}>{children}</Layout>));
+  const page = <Layout title={title}>{children}</Layout>;
+  if (import.meta.env.SSR) {
+    initialPage = page;
+    return;
+  }
+  const container = document.getElementById("root")!;
+  if (wp && container.hasChildNodes()) {
+    hydrateRoot(container, page);
+    return;
+  }
+  const root = createRoot(container);
+  flushSync(() => root.render(page));
 }

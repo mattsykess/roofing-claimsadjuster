@@ -1,8 +1,14 @@
 ﻿import { Turnstile } from "./Turnstile";
 import { useCooldown } from "../useCooldown";
-import { useState, useId, type SubmitEvent, type ClipboardEvent } from "react";
+import {
+  useEffect,
+  useState,
+  useId,
+  type SubmitEvent,
+  type ClipboardEvent,
+} from "react";
 import { LockKeyhole } from "lucide-react";
-import { site } from "../config/site";
+import { site, wp } from "../config/site";
 import { consent } from "../data/content";
 import { fieldError, submit, limits, type Field } from "../formService";
 import { BrandButton } from "./BrandButton";
@@ -23,6 +29,8 @@ function filterPhoneInput(input: HTMLInputElement) {
 
 export function ClaimAuditForm() {
   const id = useId();
+  const [ready, setReady] = useState(!wp);
+  useEffect(() => setReady(true), []);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState("idle");
   const [detailLength, setDetailLength] = useState(0);
@@ -170,7 +178,9 @@ export function ClaimAuditForm() {
               </p>
             )}
             <BrandButton
-              disabled={busy || cooldown.seconds > 0 || waitingForToken}
+              disabled={
+                !ready || busy || cooldown.seconds > 0 || waitingForToken
+              }
             >
               {busy
                 ? "Sending…"
@@ -180,7 +190,10 @@ export function ClaimAuditForm() {
             </BrandButton>
           </div>
           <p className="text-xs leading-relaxed text-muted">
-            <LockKeyhole size={14} className="inline" /> {consent}{" "}
+            <LockKeyhole size={14} className="inline" />{" "}
+            {wp
+              ? "By submitting, you request a call or email from Infinite Claims Adjusters about your audit. Please omit homeowner and policy details."
+              : consent}{" "}
             {site.privacy && <a href={site.privacy}>Privacy policy</a>}
           </p>
         </form>
@@ -188,8 +201,8 @@ export function ClaimAuditForm() {
       <div role="status">
         {state === "success" && (
           <>
-            Thank you! Your request has been received. A member of the Infinite
-            Restorations team will contact you shortly.
+            Thank you! Your request has been submitted. Our team will contact
+            you shortly.
             {/^https:\/\//.test(site.booking) && (
               <BrandButton href={site.booking}>Schedule a call</BrandButton>
             )}

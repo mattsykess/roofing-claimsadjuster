@@ -9,13 +9,14 @@ function read() {
   }
 }
 export function useCooldown() {
-  const [until, setUntil] = useState(read);
+  const [until, setUntil] = useState(0);
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     function sync() {
       setUntil(read());
       setNow(Date.now());
     }
+    sync();
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
