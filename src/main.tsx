@@ -2,7 +2,7 @@ import { asset, pageUrl } from "./config/site";
 import { ArrowRight, HardHat, House } from "lucide-react";
 import { LogoMarquee } from "./components/LogoMarquee";
 import { Projects } from "./components/Projects";
-import { Testimonials } from "./components/Testimonials";
+import { HomeReviews } from "./components/HomeReviews";
 import { mount, Hero, Process } from "./sections";
 mount(
   <>
@@ -48,6 +48,6 @@ mount(
     </section>
     <Process />
     <Projects limit={3} />
-    <Testimonials limit={3} />
+    <HomeReviews />
   </>,
 );

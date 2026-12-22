@@ -1,9 +1,9 @@
-import { asset, pageUrl } from "../config/site";
-import { ArrowRight } from "lucide-react";
+import { asset } from "../config/site";
+
 import { Count } from "./Motion";
 import { useId, useState } from "react";
 
-const reviews = [
+export const reviews = [
   {
     name: "Darryl Luke",
     photo: "darryl-luke",
@@ -116,8 +116,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
   );
 }
 
-export function Testimonials({ limit }: { limit?: number }) {
-  const visible = reviews.slice(0, limit);
+export function Testimonials() {
   return (
     <section
       id="reviews"
@@ -125,7 +124,7 @@ export function Testimonials({ limit }: { limit?: number }) {
       className="wrap panel pad text-center"
     >
       <div className="tag feature-count mb-2">
-        <Count value={visible.length} /> featured reviews
+        <Count value={reviews.length} /> featured reviews
       </div>
       <h2 id="review-heading" className="mt-0">
         Customer Reviews
@@ -135,17 +134,10 @@ export function Testimonials({ limit }: { limit?: number }) {
         insurance claims, repairs and customer service.
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 mt-16 font-normal">
-        {visible.map((review) => (
+        {reviews.map((review) => (
           <ReviewCard review={review} key={review.name} />
         ))}
       </div>
-      {limit && (
-        <div className="text-center mt-9">
-          <a className="view-all" href={pageUrl("/reviews/")}>
-            View all reviews <ArrowRight size={22} aria-hidden />
-          </a>
-        </div>
-      )}
     </section>
   );
 }

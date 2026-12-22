@@ -1,0 +1,196 @@
+.home-reviews {
+  padding: 32px 12px;
+  border-radius: 20px;
+}
+.home-reviews .tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-transform: uppercase;
+  color: #006ac4;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  font-size: 14px;
+}
+.home-reviews .tag:before,
+.home-reviews .tag:after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.home-reviews h2 {
+  max-width: 900px;
+  margin: 14px auto 16px;
+  font-size: clamp(25px, 3vw, 40px);
+  line-height: 1.2;
+  color: #111;
+}
+.review-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  perspective: 1100px;
+  isolation: isolate;
+  overflow: clip;
+  padding: 50px 0;
+  touch-action: pan-y pinch-zoom;
+  --card: min(93%, 560px);
+}
+.review-slide {
+  grid-area: 1/1;
+  width: var(--card);
+  min-width: 0;
+  transition:
+    transform 0.55s,
+    opacity 0.4s,
+    filter 0.4s;
+}
+.review-slide[data-position="center"] {
+  z-index: 2;
+}
+.review-slide:not([data-position="center"]) {
+  cursor: pointer;
+  opacity: 0.33;
+  filter: blur(1.2px);
+  transform: translateX(-57%) scale(0.82) rotateY(9deg);
+}
+.review-slide[data-position="right"] {
+  transform: translateX(57%) scale(0.82) rotateY(-9deg);
+}
+.review-slide figure {
+  height: 100%;
+  background: white;
+  border-radius: 16px;
+  box-shadow:
+    0 16px 56px #004abe30,
+    0 4px 18px #0028581a;
+  padding: 36px clamp(14px, 3vw, 28px) 28px;
+  text-align: left;
+  color: #495b76;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.review-slide blockquote {
+  margin: 18px 0;
+  line-height: 1.625;
+}
+.review-slide figcaption {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #e3ecfa;
+  padding: 18px 36px 0 0;
+  line-height: 1.6;
+}
+.review-slide[data-position="center"] figure:before,
+.review-slide[data-position="center"] figure:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: #e5edff;
+}
+.review-slide[data-position="center"] figure:after {
+  background: linear-gradient(90deg, #0054ed, #168aff);
+  transform-origin: left;
+  animation: review-time 8s linear forwards;
+}
+.review-stage[data-running="false"] figure:after {
+  animation-play-state: paused;
+}
+@keyframes review-time {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.review-toggle {
+  position: absolute;
+  z-index: 3;
+  right: calc((100% - var(--card)) / 2 + 28px);
+  bottom: 86px;
+  background: #eef4ff;
+  color: #125ce3;
+  border: 1px solid #b7caff;
+  border-radius: 50%;
+  padding: 7px;
+}
+.review-toggle:before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.review-dots,
+.review-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.review-dots button {
+  padding: 15px 10px;
+}
+.review-dots button:before {
+  content: "";
+  display: block;
+  background: #b2c8ea;
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+}
+.review-dots [aria-current="true"]:before {
+  width: 24px;
+  background: #195ee9;
+}
+.review-links {
+  gap: 16px;
+}
+.review-links a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  gap: 14px;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 800;
+  padding-right: 18px;
+  filter: drop-shadow(0 3px 2px #10295244);
+}
+.review-links a:before {
+  content: "";
+  position: absolute;
+  inset: 20% 0 20% 12%;
+  transform: skew(-18deg);
+  z-index: -1;
+  background: #e9f4ff;
+  border-top: 1px solid #0571d9;
+}
+.review-links a:hover:before {
+  background: #d5eaff;
+}
+.review-links svg {
+  flex: none;
+  width: clamp(46px, 5vw, 68px);
+  height: auto;
+  padding: clamp(9px, 1.2vw, 17px);
+  color: white;
+  background: linear-gradient(145deg, #6ab3ef, #0871ca 65%);
+  border: 3px solid white;
+  border-radius: 50%;
+  outline: 1px solid #0571d9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-slide {
+    transition: none;
+  }
+}
