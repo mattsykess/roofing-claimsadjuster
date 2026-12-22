@@ -4,7 +4,7 @@ import { mount } from "../sections";
 mount(
   <>
     <ClaimGuide />
-    <GuideHero />
+    <GuideHero hideCaption />
   </>,
   "Roof Insurance Claims for Homeowners",
 );

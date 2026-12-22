@@ -48,10 +48,27 @@ export const reviews = [
   },
 ];
 
-function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
+type Review = {
+  name: string;
+  quote: string;
+  photo?: string | null;
+  more?: string;
+  context?: string;
+};
+
+function ReviewCard({
+  review,
+  fullText,
+}: {
+  review: Review;
+  fullText: boolean;
+}) {
   const id = useId();
   const [expanded, setExpanded] = useState(false);
-  const { name, photo, quote, more, context } = review;
+  const { name, quote, more, context } = review;
+  const photo =
+    review.photo ?? reviews.find((item) => item.name === name)?.photo;
+  const expandable = fullText ? quote.length > 150 : Boolean(more);
   return (
     <figure className="review-card relative flex flex-col items-center bg-white rounded-2xl border border-blue-100 shadow-brand px-6 pt-12 pb-7">
       <span
@@ -86,14 +103,20 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
       <span className="my-5 h-0.5 w-9 bg-blue-400" />
       <div id={id} className="text-slate-600 leading-8">
         <blockquote
-          className={expanded || !more ? "italic" : "italic line-clamp-4"}
+          className={expanded || !expandable ? "italic" : "italic line-clamp-4"}
         >
-          “{quote}
-          {expanded && more && " … " + more}”
+          {fullText ? (
+            quote
+          ) : (
+            <>
+              “{quote}
+              {expanded && more && " … " + more}”
+            </>
+          )}
         </blockquote>
         {context && <p className="mt-3 text-sm leading-6">{context}</p>}
       </div>
-      {more && (
+      {expandable && (
         <button
           type="button"
           className="my-2 py-2 text-sm text-dark font-bold underline underline-offset-4"
@@ -116,7 +139,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
   );
 }
 
-export function Testimonials() {
+export function Testimonials({ entries }: { entries?: Review[] }) {
   return (
     <section
       id="reviews"
@@ -124,7 +147,13 @@ export function Testimonials() {
       className="wrap panel pad text-center"
     >
       <div className="tag feature-count mb-2">
-        <Count value={reviews.length} /> featured reviews
+        {entries ? (
+          "Featured reviews"
+        ) : (
+          <>
+            <Count value={reviews.length} /> featured reviews
+          </>
+        )}
       </div>
       <h2 id="review-heading" className="mt-0">
         Customer Reviews
@@ -134,8 +163,8 @@ export function Testimonials() {
         insurance claims, repairs and customer service.
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 mt-16 font-normal">
-        {reviews.map((review) => (
-          <ReviewCard review={review} key={review.name} />
+        {(entries ?? reviews).map((review) => (
+          <ReviewCard review={review} fullText={!!entries} key={review.name} />
         ))}
       </div>
     </section>

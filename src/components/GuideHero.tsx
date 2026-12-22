@@ -4,7 +4,7 @@ import { site } from "../config/site";
 import { Expand, BookOpen, Phone } from "lucide-react";
 import { homeownerGuide as guide } from "../data/content";
 
-export function GuideHero() {
+export function GuideHero({ hideCaption }: { hideCaption?: boolean }) {
   const full = asset("/claim-guide-1440.webp");
   return (
     <section
@@ -57,9 +57,11 @@ export function GuideHero() {
             alt="Infinite Restorations insurance claim flyer"
             className="w-full rounded-xl shadow-brand border-4 border-white"
           />
-          <span className="flex justify-center items-center gap-2 pt-3 font-bold text-white underline underline-offset-4">
-            <Expand size={18} aria-hidden /> View full-size guide
-          </span>
+          {!hideCaption && (
+            <span className="flex justify-center items-center gap-2 pt-3 font-bold text-white underline underline-offset-4">
+              <Expand size={18} aria-hidden /> View full-size guide
+            </span>
+          )}
         </a>
         <p className="sr-only" id="guide-summary">
           {guide.summary}

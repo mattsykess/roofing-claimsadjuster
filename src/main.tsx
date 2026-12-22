@@ -1,4 +1,5 @@
-import { asset, pageUrl } from "./config/site";
+import { InspectionContact } from "./components/InspectionContact";
+import { asset, auditUrl, pageUrl } from "./config/site";
 import { ArrowRight, HardHat, House } from "lucide-react";
 import { LogoMarquee } from "./components/LogoMarquee";
 import { Projects } from "./components/Projects";
@@ -32,7 +33,11 @@ mount(
             image: "/restoration-1.jpg",
           },
         ].map(({ href, title, action, Icon, image }) => (
-          <a className="audience" href={pageUrl(href)} key={href}>
+          <a
+            className="audience"
+            href={href === "/contractors/" ? auditUrl() : pageUrl(href)}
+            key={href}
+          >
             <img src={asset(image)} alt="" loading="lazy" />
             <span className="audience-icon">
               <Icon size={29} aria-hidden />
@@ -47,7 +52,8 @@ mount(
       </div>
     </section>
     <Process />
-    <Projects limit={3} />
+    <Projects limit={3} hideCount />
     <HomeReviews />
+    <InspectionContact home />
   </>,
 );

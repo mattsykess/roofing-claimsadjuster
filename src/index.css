@@ -386,29 +386,6 @@ h3 {
     url(/claim-audit.png) center 52% / cover;
   padding: 44px 0;
 }
-.audit-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  color: white;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 800;
-  text-shadow: 0 3px 10px #002345;
-  text-decoration: underline 3px #72d5ff;
-  text-underline-offset: 0.25em;
-  padding-block: 0.4em;
-}
-.audit-link:is(:hover, :focus-visible) {
-  text-decoration-color: white;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .audit-link:not(:hover, :focus-visible) {
-    animation: audit-float 3s ease-in-out infinite;
-  }
-}
-@keyframes audit-float {
-  50% { transform: translateY(-4px); }
-}
 .split {
   display: grid;
   align-items: center;

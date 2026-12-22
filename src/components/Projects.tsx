@@ -99,7 +99,13 @@ function Comparison({ project }: { project: (typeof projects)[number] }) {
   );
 }
 
-export function Projects({ limit }: { limit?: number }) {
+export function Projects({
+  limit,
+  hideCount,
+}: {
+  limit?: number;
+  hideCount?: boolean;
+}) {
   const visible = projects.slice(0, limit);
   return (
     <section
@@ -109,7 +115,13 @@ export function Projects({ limit }: { limit?: number }) {
     >
       <div className="mx-auto mb-9 max-w-4xl rounded-xl bg-white/65 text-center px-6 py-7">
         <div className="tag feature-count mb-2">
-          <Count value={visible.length} /> featured projects
+          {hideCount ? (
+            "Featured Projects"
+          ) : (
+            <>
+              <Count value={visible.length} /> featured projects
+            </>
+          )}
         </div>
         <h2 id="project-heading" className="mt-0">
           Before and after

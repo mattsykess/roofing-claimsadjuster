@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { BrandButton as Action } from "./components/BrandButton";
 import { ClaimAuditForm } from "./components/ClaimAuditForm";
-import { site, asset, pageUrl, wp } from "./config/site";
+import { site, asset, auditUrl, pageUrl, wp } from "./config/site";
 import {
   hero,
   assurances,
@@ -117,8 +117,12 @@ function Card({
   );
 }
 function Footer() {
+  const email = "adjusters@infiniteclaimsadjusters.com";
+  const campaign =
+    (wp?.path ?? location.pathname).replace(/index.html$/, "") ===
+    "/increase-my-claim/";
   return (
-    <footer className="text-center">
+    <footer className={campaign ? "text-center" : "text-center font-bold"}>
       <div className="wrap footer-info py-8">
         <Logo />
         <div>
@@ -127,6 +131,11 @@ function Footer() {
         </div>
         <div>
           <a href={site.tel}>{site.phone}</a>
+          {!campaign && (
+            <a className="block [overflow-wrap:anywhere]" href={"mailto:" + email}>
+              {email}
+            </a>
+          )}
           <p>{site.address}</p>
           <a href={pageUrl("/service-areas/")}>Service Areas</a>
         </div>
@@ -141,9 +150,20 @@ function Footer() {
           )}
         </div>
       </div>
-      <a className="mobile" href={site.tel}>
-        <Phone /> Call {site.phone}
-      </a>
+      {(wp?.path ?? location.pathname.replace(/index.html$/, "")) === "/" ? (
+        <div className="audit-actions">
+          <a className="audit-call" href={site.tel} aria-label={`Call ${site.phone}`}>
+            <Phone size={23} aria-hidden />
+          </a>
+          <a className="audit-link" href={auditUrl()}>
+            Get my free claim audit <ArrowRight aria-hidden />
+          </a>
+        </div>
+      ) : (
+        <a className="mobile" href={site.tel}>
+          <Phone /> Call {site.phone}
+        </a>
+      )}
     </footer>
   );
 }
@@ -153,36 +173,30 @@ export function Hero({ page }: { page: "home" | "contractors" | "campaign" }) {
       <section className="hero">
         <div className="wrap">
           <div className="max-w-3xl">
-            <p className="tag flex items-center gap-2">
-              <MapPin size={20} className="shrink-0" />
-              {hero.audience}
-            </p>
+            {page === "campaign" && (
+              <p className="tag flex items-center gap-2">
+                <MapPin size={20} className="shrink-0" />
+                {hero.audience}
+              </p>
+            )}
             <h1>{hero.title}</h1>
             <p className="max-w-xl text-lg md:text-xl">{hero.copy}</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5">
-              {page === "contractors" ? (
-                <Action href="#how-it-works">How it works</Action>
-              ) : page === "home" ? (
-                <a
-                  className="audit-link"
-                  href={pageUrl("/contact/") + "#contact"}
-                >
-                  Get my free claim audit
-                  <ArrowRight aria-hidden className="shrink-0" />
-                </a>
-              ) : (
-                <Action href="#contact">
-                  Get my free claim audit
-                </Action>
-              )}
-              {page === "campaign" && (
-                <a href="#homeowners" className="guide-button">
-                  <BookOpen size={20} aria-hidden />
-                  Homeowner guide
-                  <ArrowDown size={17} aria-hidden />
-                </a>
-              )}
-            </div>
+            {page !== "home" && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5">
+                {page === "contractors" ? (
+                  <Action href="#how-it-works">How it works</Action>
+                ) : (
+                  <Action href="#contact">Get my free claim audit</Action>
+                )}
+                {page === "campaign" && (
+                  <a href="#homeowners" className="guide-button">
+                    <BookOpen size={20} aria-hidden />
+                    Homeowner guide
+                    <ArrowDown size={17} aria-hidden />
+                  </a>
+                )}
+              </div>
+            )}
             <p className="flex items-center gap-2 mt-4 font-bold">
               <ShieldCheck /> $0 upfront · No recovery, no fee
             </p>

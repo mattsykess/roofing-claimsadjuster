@@ -1,3 +1,4 @@
 import { Testimonials } from "../components/Testimonials";
 import { mount } from "../sections";
-mount(<Testimonials />, "Homeowner experiences");
+import { mainReviews } from "../data/mainReviews";
+mount(<Testimonials entries={mainReviews} />, "Homeowner experiences");

@@ -8,7 +8,7 @@
 } from "lucide-react";
 import "./service-areas.css";
 import { BrandButton } from "../components/BrandButton";
-import { asset, pageUrl, site } from "../config/site";
+import { asset, auditUrl, pageUrl, site } from "../config/site";
 import { mount } from "../sections";
 
 const communities = [
@@ -44,7 +44,7 @@ mount(
         <BrandButton href={pageUrl("/how-it-works/")} icon={House}>
           How it works
         </BrandButton>
-        <BrandButton href={contact} />
+        <BrandButton href={auditUrl()} />
       </div>
       <img
         src={asset("/service-areas/chicagoland.png")}

@@ -137,7 +137,7 @@ export function ClaimAuditForm() {
     );
   }
   return (
-    <div className="panel form text-ink">
+    <div id="claim-audit" className="panel form text-ink" tabIndex={-1}>
       <h2>Get your free claim audit</h2>
       {state !== "success" && (
         <form noValidate onSubmit={send} aria-busy={busy}>
