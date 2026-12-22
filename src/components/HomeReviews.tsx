@@ -14,13 +14,12 @@ const quotes = [
 export function HomeReviews() {
   const count = visible.length;
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(
-    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [playing, setPlaying] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const touch = useRef<Touch | null>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
+    setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
     const observer = new IntersectionObserver(([entry]) =>
       setInView(entry.isIntersecting),
     );

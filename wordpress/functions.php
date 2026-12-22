@@ -30,23 +30,21 @@ function ica_create_pages() {
         if ($existing && $existing->ID !== ($ids[$slug] ?? 0)) {
             return "Page conflict at /$slug/. Resolve the slug before continuing.";
         }
-        if (isset($ids[$slug]) && (!$existing || $existing->post_status !== 'publish')) {
-            return "Restore and publish the original $slug page before continuing.";
+        if (isset($ids[$slug]) && (!$existing || !in_array($existing->post_status, ['draft', 'publish'], true))) {
+            return "Check the original $slug page and its status before continuing.";
         }
     }
     foreach (ica_routes() as $slug => $route) {
         if (isset($ids[$slug])) continue;
         $id = wp_insert_post([
-            'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug,
+            'post_type' => 'page', 'post_status' => 'draft', 'post_name' => $slug,
             'post_title' => ucwords(str_replace('-', ' ', $slug)),
         ], true);
         if (is_wp_error($id)) return $id->get_error_message();
         $ids[$slug] = $id;
         update_option('ica_pages', $ids);
     }
-    update_option('show_on_front', 'page');
-    update_option('page_on_front', $ids['home']);
-    return 'Pages configured.';
+    return 'Missing pages created as drafts. Existing pages and homepage settings are unchanged.';
 }
 
 function ica_setup() {
@@ -54,7 +52,7 @@ function ica_setup() {
     $settings = get_option('ica_settings', []);
     if (isset($_POST['ica_action'])) {
         check_admin_referer('ica_setup');
-        if ($_POST['ica_action'] === 'pages' && current_user_can('publish_pages')) {
+        if ($_POST['ica_action'] === 'pages' && current_user_can('edit_pages')) {
             $message = ica_create_pages();
         } else {
             $next = [];
@@ -81,8 +79,8 @@ function ica_setup() {
     <p><a href="<?php echo esc_url(admin_url('customize.php?autofocus[section]=ica_background')); ?>">Customize the site background</a></p>
     <form method="post">
     <?php wp_nonce_field('ica_setup'); ?>
-    <p>Publish ten pages and replace the current homepage setting. Back up your site first.</p>
-    <button class="button" name="ica_action" value="pages">Create pages and set homepage</button>
+    <p>Create missing claims pages as drafts. Existing pages and homepage settings stay unchanged. Preview drafts under Pages.</p>
+    <button class="button" name="ica_action" value="pages">Create draft pages</button>
     </form>
     <form method="post">
     <?php wp_nonce_field('ica_setup'); ?>
@@ -134,7 +132,8 @@ add_action('wp', function () {
     $config['assets'] = $base;
     foreach ($ids as $key => $id) {
         $path = $key === 'home' ? '/' : "/$key/";
-        $config['urls'][$path] = get_permalink($id);
+        $config['urls'][$path] = get_post_status($id) === 'draft' && current_user_can('edit_post', $id)
+            ? get_preview_post_link($id) : get_permalink($id);
         if ($slug === $key) $config['path'] = $path;
     }
     add_action('ica_page', function () use ($slug, $config) {
